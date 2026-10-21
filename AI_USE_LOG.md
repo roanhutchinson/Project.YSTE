@@ -35,3 +35,33 @@
 - **What I asked:** Write Src/plot_prices.py (line chart of SPY close saved to Results/spy_prices.png) and Src/baseline_agent.py (decide(past_prices) returns 1 if 20-day moving average > 50-day moving average, else 0; test on 5 dates).
 - **What Claude wrote:** Src/plot_prices.py (about 25 lines). Ran it: saved Results/spy_prices.png. Src/baseline_agent.py (about 35 lines). Ran it on 2007-06-01, 2008-10-15, 2009-03-09, 2009-08-03 and 2020-03-23 and printed both averages and the decision for each.
 - **What I checked:** (fill in — did my paper predictions match?)
+
+## 2026-10-14
+
+- **What I asked:** Commit everything to git ("Day 1: data pipeline and baseline agent"), explain how to push to GitHub so it shows as a contribution, and explain my next steps.
+- **What Claude wrote:** Git commit cca731c with all project files (.venv correctly left out). Push instructions and a plain-English explanation of the next steps in TODO.md.
+- **What I checked:** (fill in — did the green square appear on my GitHub profile?)
+
+## 2026-10-15
+
+- **What I asked:** Rewrite TODO.md with shorter, simpler tasks covering the same work plus every improvement Claude could find, with some coding for me and understanding checks throughout.
+- **What Claude wrote:** New TODO.md: 10 sections following the brief's build order, tasks marked 👤 (me), 🤖 (Claude) or 🧠 (understanding check). Added improvements: requirements.txt, README, pre-registration commit, decision frequency / API cost, hiding dates from the AI, locking SPY.csv, fixed random seed, tiny-number metric tests.
+- **What I checked:** (fill in)
+
+## 2026-10-16
+
+- **What I asked:** Explain TODO.md: list everything in the order I should do it, and explain how to do even the simplest steps.
+- **What Claude wrote:** A step-by-step walkthrough in the chat (no files changed apart from this log entry). Noticed the Day 1 commit isn't on GitHub yet and that the project brief isn't saved in the project folder.
+- **What I checked:** (fill in)
+
+## 2026-10-16
+
+- **What I asked:** Put the step-by-step guide into TODO.md, in the simplest language, with no emojis.
+- **What Claude wrote:** Rewrote TODO.md: a "How to do the basic things" section (opening files, saving, the terminal, running Python, commit and push, ticking off tasks, asking Claude), then every task in order, each with how-to steps underneath. Tasks are labelled You, Claude or Think instead of emojis. No tasks were ticked off, and the Done list is unchanged.
+- **What I checked:** (fill in)
+
+## 2026-10-21
+
+- **What I asked:** A full summary of my project progress, and a plan for 15:00 to 20:00 tonight (including GitHub uploads) that I can import into Google Calendar.
+- **What Claude wrote:** A progress summary in the chat. A calendar file, ~/Downloads/YSTE_evening_2026-10-21.ics, with 12 time blocks (4 GitHub uploads, 2 breaks), made by a small script outside the project folder. No project files changed apart from this log entry.
+- **What I checked:** (fill in)
