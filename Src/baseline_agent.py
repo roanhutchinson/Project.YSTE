@@ -1,4 +1,4 @@
-"""Baseline agent: hold SPY when the 20-day average is above the 50-day average."""
+#Baseline agent: hold SPY when the 20-day average is above the 50-day average.
 
 from pathlib import Path
 
