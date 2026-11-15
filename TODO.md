@@ -88,23 +88,20 @@ Come back here whenever a task uses one of these.
 - First commit: "Day 1: data pipeline and baseline agent" (2026-10-14)
 - Research question and project brief written (2026-10-15)
 
----
-
-## Section 0: Quick jobs (no coding)
-
-- [ ] You: Send the Day 1 commit to GitHub
-  - Your computer has the Day 1 snapshot, but GitHub does not have it yet.
-  - Click the Source Control icon, then click Sync Changes.
-  - If it asks you to sign in to GitHub, say yes.
-  - To check: go to github.com/roanhutchinson/Project.YSTE. You should see "Day 1: data pipeline and baseline agent" near the top.
-
-- [ ] You: Check for a green square on your GitHub profile
+- [x] You: Check for a green square on your GitHub profile
   - On github.com, click your profile picture at the top right, then click Your profile.
   - Scroll down to the grid of little squares. Look for a green square on 14 October.
   - If your project is private and there is no green square: click "Contribution settings" just above the grid, and tick "Private contributions".
   - It can take a few minutes to show up. If it is still missing after a day, tell Claude.
 
-- [ ] You: Start your diary
+- [x] You: Send the Day 1 commit to GitHub
+  - Your computer has the Day 1 snapshot, but GitHub does not have it yet.
+  - Click the Source Control icon, then click Sync Changes.
+  - If it asks you to sign in to GitHub, say yes.
+  - To check: go to github.com/roanhutchinson/Project.YSTE. You should see "Day 1: data pipeline and baseline agent" near the top.
+
+
+- [x] You: Start your diary
   - Open the file called `diary`. It is in the main project folder and is empty right now.
   - Write one line: the date, what you did, and anything that confused you. For example:
 
@@ -112,7 +109,8 @@ Come back here whenever a task uses one of these.
 
   - Save it. From now on, add one line every time you work on the project.
 
-- [ ] You: Check 3 prices against Yahoo Finance
+
+- [x] You: Check 3 prices against Yahoo Finance
   - Open Data/SPY.csv.
   - Press Cmd+F and search for a date, for example 2008-10-15. Write down the price next to it.
   - In your web browser, go to finance.yahoo.com/quote/SPY/history
@@ -121,7 +119,9 @@ Come back here whenever a task uses one of these.
   - Do this for 3 dates that are far apart, for example one in 2005, one in 2008 and one in 2024.
   - Write what you found in your diary.
 
-- [ ] Think: Check your paper guesses against the baseline agent
+
+
+- [x] Think: Check your paper guesses against the baseline agent
   - Find the paper where you guessed 1 or 0 for the 5 test dates.
   - Open the terminal and turn on Python's tools.
   - Type this and press Enter:
@@ -130,6 +130,10 @@ Come back here whenever a task uses one of these.
 
   - It prints a table. The last column says 1 (own SPY) or 0 (hold cash) for each date.
   - Compare it with your guesses. Write one line in your diary, for example: "I got 4 out of 5 right. I got 2009-03-09 wrong because..."
+
+---
+
+## Section 0: Quick jobs (no coding)
 
 - [ ] You: Fill in every "What I checked" line in AI_USE_LOG.md
   - Open AI_USE_LOG.md. Find every place that says (fill in).
@@ -179,7 +183,7 @@ Come back here whenever a task uses one of these.
   - Ask Claude to check what you wrote.
 
 - [ ] Think: Explain `decide()` in your own words
-  - Open Src/baseline_agent.py. The `decide()` function is on lines 17 to 24.
+  - Open Src/baseline_agent.py. The `decide()` function is on lines 16 to 23.
   - In THINGS_I_UNDERSTAND.md, type the heading `## decide()`. Write a few sentences about what it does.
 
 - [ ] You (coding): Change the title of the chart
@@ -189,7 +193,7 @@ Come back here whenever a task uses one of these.
   - Open Results/spy_prices.png and check that it shows your new title.
 
 - [ ] You (coding): Add a 6th test date to baseline_agent.py
-  - Open Src/baseline_agent.py. Go to line 29.
+  - Open Src/baseline_agent.py. Go to line 28.
   - Just before the `]`, add a comma and a new date in quote marks, for example: , "2022-06-16"
   - Before you run it, write your guess (1 or 0) on paper.
   - Save and run it. Was your guess right?
@@ -223,6 +227,12 @@ For each one, write your choice and a one-line reason in docs/PROTOCOL.md. Ask C
 - [ ] You: The trading fee
   - This is the cost you pay every time you switch between SPY and cash. Right now it is 0.1%.
 
+- [ ] You: Why the baseline agent uses 20 and 50 days
+  - A judge will ask, so write your reason down.
+  - 20 and 50 is a common rule used by traders. Research mostly studies longer averages, like 50 and 200 days (called the "golden cross").
+  - Either is fine. What matters is that you choose now, before you see any results.
+  - If you switch, you only change the two numbers on lines 7 and 8 of baseline_agent.py.
+
 - [ ] You: Your main score and your main test
   - Pick ONE score to judge by (for example, the Sharpe ratio) and ONE maths test.
   - You pick them now so you can't choose whichever one looks best later.
@@ -235,6 +245,23 @@ For each one, write your choice and a one-line reason in docs/PROTOCOL.md. Ask C
 
 - [ ] You: Should the AI see the real dates and the name SPY?
   - The AI may remember the 2008 crash from what it learned. Showing "Day 1, Day 2..." and hiding the name is fairer.
+
+- [ ] You: How many past days of prices the AI sees each time
+  - For example, the last 60 days. More days gives the AI more to go on, but makes every call cost more.
+  - This matters for your recency bias score, which measures how much the AI copies the last few days.
+
+- [ ] You: Does the AI know whether it currently holds the stock or cash?
+  - Every day starts fresh. The AI doesn't remember yesterday unless the message tells it, for example "You currently hold the stock".
+  - Give the single agent and the team the same answer, so the test is fair.
+
+- [ ] You: The order the team talks in, and what each AI sees
+  - A suggestion: analyst, then risk manager, then contrarian, then portfolio manager.
+  - Each AI sees the price summary and the answers of the AIs before it. The contrarian goes third, so it has something to argue against. The portfolio manager goes last and makes the final decision.
+  - The identical voting test must use exactly the same order. Only the instructions change.
+
+- [ ] You: How many times to repeat each AI run
+  - The AI can give different answers to the same question, and there is no way to switch that off.
+  - Repeating each run, for example 3 times, shows how much the results change. But 3 runs cost 3 times as much.
 
 - [ ] You: Commit PROTOCOL.md before you run any AI
   - The date on GitHub proves you made your rules before you saw any results.
@@ -254,7 +281,7 @@ The backtest engine replays the past day by day, and lets a decider pretend to t
 
 - [ ] You (coding): Write `always_buy(past_prices)`
   - It is a function that ignores the prices and always gives back 1.
-  - Look at the first line of `decide()` (line 17 of baseline_agent.py) to see how a function starts. It only needs 2 lines.
+  - Look at the first line of `decide()` (line 16 of baseline_agent.py) to see how a function starts. It only needs 2 lines.
 
 - [ ] You (coding): Write `always_hold_cash(past_prices)`
   - The same, but it always gives back 0.
@@ -355,6 +382,11 @@ The backtest engine replays the past day by day, and lets a decider pretend to t
 - [ ] Claude: Build a "run record" helper
   - Every time the AI runs, it saves exactly which model and settings were used, and the date.
 
+- [ ] Claude: Write ask_agent.py
+  - It holds one function, `ask_agent()`. It sends one message to the AI and gets back a vote (1 or 0) and a short reason, always in the same format.
+  - It also deals with errors and saves everything in the run record.
+  - The single agent and the team both use it, so they are tested in exactly the same way.
+
 - [ ] You: Write the instructions for the single AI agent
   - These are plain English instructions that tell the AI what its job is.
 
@@ -369,7 +401,12 @@ The backtest engine replays the past day by day, and lets a decider pretend to t
 - [ ] You: Freeze the 4 role instructions
   - Same steps as before.
 
-- [ ] Claude: Write multi_agent.py and run it on the same 3 test windows
+- [ ] You (coding): Write `team_decide(past_prices)` in multi_agent.py
+  - It uses `ask_agent()` 4 times, in the order you chose in Section 3. Each AI gets the same price summary as the single agent, plus the answers of the AIs before it.
+  - It gives back the portfolio manager's final vote, 1 or 0, just like `decide()` in the baseline agent.
+  - Claude gives you hints only.
+
+- [ ] Claude: Check your `team_decide()`, then run the team on the same 3 test windows
 
 - [ ] Claude: Build the identical voting test (only if you chose it in Section 3)
 

@@ -65,3 +65,33 @@
 - **What I asked:** A full summary of my project progress, and a plan for 15:00 to 20:00 tonight (including GitHub uploads) that I can import into Google Calendar.
 - **What Claude wrote:** A progress summary in the chat. A calendar file, ~/Downloads/YSTE_evening_2026-10-21.ics, with 12 time blocks (4 GitHub uploads, 2 breaks), made by a small script outside the project folder. No project files changed apart from this log entry.
 - **What I checked:** (fill in)
+
+## 2026-11-02
+
+- **What I asked:** A full plan for the rest of the project that I can paste into Claude in Cowork, so it puts my work sessions into Google Calendar (I lost midterm week because I was in the Gaeltacht).
+- **What Claude wrote:** A paste-in prompt in the chat: 10 weeks from Nov 2 to the exhibition, 3 sessions a week matched to the tasks in TODO.md, and rules telling Cowork to check my calendar for clashes and show me the schedule before adding anything. No project files changed apart from this log entry.
+- **What I checked:** (fill in)
+
+## 2026-11-06
+
+- **What I asked:** A clear roadmap of the major milestones for the project.
+- **What Claude wrote:** A table of 9 milestones (0 to 8) in the chat, each with a target date, a "done when" check and its status, plus the deadlines that can't move. No project files changed apart from this log entry.
+- **What I checked:** (fill in)
+
+## 2026-11-13
+
+- **What I asked:** Improve baseline_agent.py, tell me what I need to do next, and explain how the 4 team agents will be loaded, who writes their code and how they talk to each other.
+- **What Claude wrote:** An explanation in the chat. Recommended leaving baseline_agent.py unchanged (changing the rule now would be tuning). Found 3 wrong line numbers in TODO.md. Explained the team design (role instructions frozen in the locked folder, agents taking turns, each giving a vote), who writes which part, a rough API cost table and a to-do list. Proposed TODO.md changes and is waiting for "go". No project files changed apart from this log entry.
+- **What I checked:** (fill in)
+
+## 2026-11-14
+
+- **What I asked:** go: make the 3 TODO.md changes Claude proposed on 2026-11-13.
+- **What Claude wrote:** Changed TODO.md only. Fixed 3 wrong line numbers for baseline_agent.py in Sections 2 and 4. Added 5 decisions to Section 3: why 20 and 50 days, how many past days the AI sees, whether the AI knows what it holds, the order the team talks in, and how many times to repeat each AI run. In Section 8, added "Claude: Write ask_agent.py", and replaced "Claude: Write multi_agent.py" with a coding task for me (team_decide(), hints only) and a Claude task to check it and run the team. Nothing was ticked off, and baseline_agent.py was not changed. Noticed that GitHub has one commit this computer doesn't have (Update baseline_agent.py, 2026-10-23, which only changes line 1) and that the diary file is still empty on disk.
+- **What I checked:** (fill in)
+
+## 2026-11-14
+
+- **What I asked:** Explain how to sync changes, and the difference between the Project YSTE and Project.YSTE folders.
+- **What Claude wrote:** An explanation in the chat. Project.YSTE (with a dot) is the real project, copied from GitHub. Project YSTE (with a space) is only the folder around it: it holds an empty git repo with no GitHub link, a spare .venv, an empty Data folder and my YSTE 2027 handbook. Recommended opening Project.YSTE directly in VS Code, and gave the steps to sync: download the GitHub change first, then commit, then upload. No project files changed apart from this log entry.
+- **What I checked:** (fill in)
