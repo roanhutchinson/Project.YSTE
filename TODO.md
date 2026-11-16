@@ -100,7 +100,6 @@ Come back here whenever a task uses one of these.
   - If it asks you to sign in to GitHub, say yes.
   - To check: go to github.com/roanhutchinson/Project.YSTE. You should see "Day 1: data pipeline and baseline agent" near the top.
 
-
 - [x] You: Start your diary
   - Open the file called `diary`. It is in the main project folder and is empty right now.
   - Write one line: the date, what you did, and anything that confused you. For example:
@@ -108,7 +107,6 @@ Come back here whenever a task uses one of these.
         2026-10-16 - Sent Day 1 to GitHub. Confused: what "adjusted close" means.
 
   - Save it. From now on, add one line every time you work on the project.
-
 
 - [x] You: Check 3 prices against Yahoo Finance
   - Open Data/SPY.csv.
@@ -118,8 +116,6 @@ Come back here whenever a task uses one of these.
   - The two numbers should be almost the same. A few cents different is normal. A big difference means something is wrong, so tell Claude.
   - Do this for 3 dates that are far apart, for example one in 2005, one in 2008 and one in 2024.
   - Write what you found in your diary.
-
-
 
 - [x] Think: Check your paper guesses against the baseline agent
   - Find the paper where you guessed 1 or 0 for the 5 test dates.
@@ -137,6 +133,52 @@ Come back here whenever a task uses one of these.
   - If you did not check something, write "Not checked". Being honest here matters to the judges.
 
 - [x] You: Tick off Section 0, then commit and push
+
+- [x] Claude: Put the project brief into CLAUDE.md
+  - This means Claude reads your project rules at the start of every session.
+  - First, Claude needs the brief. It is not saved in the project folder. Paste it to Claude, or tell Claude where it is.
+
+- [x] Claude: Create a docs folder with 3 files
+  - PROJECT_BRIEF.md: what your project is about.
+  - METRICS.md: the exact formulas for each score.
+  - PROTOCOL.md: the rules of your experiment, written down before you test anything. Like a recipe you are not allowed to change halfway through.
+
+- [x] Claude: Create an empty folder called `locked`
+  - Frozen files go here. No one is allowed to change them, not even Claude.
+
+- [x] Claude: Add a "What I changed" line to the AI_USE_LOG.md entries
+  - This is where you write down any changes you made to Claude's work.
+
+- [x] Claude: Create requirements.txt
+  - This is a list of the exact Python tools your project uses, and their versions. It means anyone can run your project and get the same results.
+
+- [x] Claude: Write a proper README.md
+  - This is the front page people see on GitHub. Right now it only says "Project.YSTE".
+  - It explains what your project is and how to run it. Judges may read it first.
+
+- [x] Think: Read CLAUDE.md from top to bottom
+  - Open CLAUDE.md and read every line.
+  - Write down any word you don't understand. Ask Claude what it means.
+
+- [x] You (coding): Change the title of the chart
+  - Open Src/plot_prices.py. Go to line 17.
+  - Change only the words inside the quote marks. Keep the quote marks.
+  - Save. Run `python Src/plot_prices.py` in the terminal.
+  - Open Results/spy_prices.png and check that it shows your new title.
+
+- [x] You (coding): Add a 6th test date to baseline_agent.py
+  - Open Src/baseline_agent.py. Go to line 28.
+  - Just before the `]`, add a comma and a new date in quote marks, for example: , "2022-06-16"
+  - Before you run it, write your guess (1 or 0) on paper.
+  - Save and run it. Was your guess right?
+
+- [x] You (coding): Try 10 and 30 days instead of 20 and 50
+  - Open Src/baseline_agent.py. Go to lines 7 and 8.
+  - Change 20 to 10, and 50 to 30. Save and run it.
+  - Write in your diary which answers changed.
+  - Then change them back to 20 and 50. Save and run it again to make sure you get the old answers.
+  - Why change them back? Picking the numbers that happen to work best on your data is a kind of cheating, called "tuning". This task is only for learning.
+
 ---
 
 ## Section 0: Quick jobs (no coding)
@@ -144,32 +186,6 @@ Come back here whenever a task uses one of these.
 ---
 
 ## Section 1: Set up the rules
-
-- [ ] Claude: Put the project brief into CLAUDE.md
-  - This means Claude reads your project rules at the start of every session.
-  - First, Claude needs the brief. It is not saved in the project folder. Paste it to Claude, or tell Claude where it is.
-
-- [ ] Claude: Create a docs folder with 3 files
-  - PROJECT_BRIEF.md: what your project is about.
-  - METRICS.md: the exact formulas for each score.
-  - PROTOCOL.md: the rules of your experiment, written down before you test anything. Like a recipe you are not allowed to change halfway through.
-
-- [ ] Claude: Create an empty folder called `locked`
-  - Frozen files go here. No one is allowed to change them, not even Claude.
-
-- [ ] Claude: Add a "What I changed" line to the AI_USE_LOG.md entries
-  - This is where you write down any changes you made to Claude's work.
-
-- [ ] Claude: Create requirements.txt
-  - This is a list of the exact Python tools your project uses, and their versions. It means anyone can run your project and get the same results.
-
-- [ ] Claude: Write a proper README.md
-  - This is the front page people see on GitHub. Right now it only says "Project.YSTE".
-  - It explains what your project is and how to run it. Judges may read it first.
-
-- [ ] Think: Read CLAUDE.md from top to bottom
-  - Open CLAUDE.md and read every line.
-  - Write down any word you don't understand. Ask Claude what it means.
 
 ---
 
@@ -184,25 +200,6 @@ Come back here whenever a task uses one of these.
 - [ ] Think: Explain `decide()` in your own words
   - Open Src/baseline_agent.py. The `decide()` function is on lines 16 to 23.
   - In THINGS_I_UNDERSTAND.md, type the heading `## decide()`. Write a few sentences about what it does.
-
-- [ ] You (coding): Change the title of the chart
-  - Open Src/plot_prices.py. Go to line 17.
-  - Change only the words inside the quote marks. Keep the quote marks.
-  - Save. Run `python Src/plot_prices.py` in the terminal.
-  - Open Results/spy_prices.png and check that it shows your new title.
-
-- [ ] You (coding): Add a 6th test date to baseline_agent.py
-  - Open Src/baseline_agent.py. Go to line 28.
-  - Just before the `]`, add a comma and a new date in quote marks, for example: , "2022-06-16"
-  - Before you run it, write your guess (1 or 0) on paper.
-  - Save and run it. Was your guess right?
-
-- [ ] You (coding): Try 10 and 30 days instead of 20 and 50
-  - Open Src/baseline_agent.py. Go to lines 7 and 8.
-  - Change 20 to 10, and 50 to 30. Save and run it.
-  - Write in your diary which answers changed.
-  - Then change them back to 20 and 50. Save and run it again to make sure you get the old answers.
-  - Why change them back? Picking the numbers that happen to work best on your data is a kind of cheating, called "tuning". This task is only for learning.
 
 ---
 

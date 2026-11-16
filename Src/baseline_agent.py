@@ -25,7 +25,7 @@ def decide(past_prices):
 
 if __name__ == "__main__":
     DATA_FILE = Path(__file__).resolve().parent.parent / "Data" / "SPY.csv"
-    TEST_DATES = ["2010-07-17", "2008-10-15", "2009-03-09", "2009-08-03", "2020-03-23"]
+    TEST_DATES = ["2010-07-17", "2008-10-15", "2009-03-09", "2009-08-03", "2020-03-23", "2012-06-11"]
 
     data = pd.read_csv(DATA_FILE, parse_dates=["Date"])
 

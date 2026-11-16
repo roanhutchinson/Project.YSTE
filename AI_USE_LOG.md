@@ -167,3 +167,24 @@
 - **What Claude wrote:** A longer explanation in the chat covering the finance ideas (SPY, moving averages, windows, crossovers, baseline), the Python ideas (imports, functions, lists, slicing, f-strings, `__name__`), and the weak points of the rule. Claude ran baseline_agent.py to use the real output as examples. No code changed. Only this log entry was added.
 - **What I checked:** (I read through Claude's response, notiung evrything i undertsood already and solidifying newer topics.)
 - **What I changed:** (I didn't change anything fully, i just tweaked some settings such as the short and long window back and forth.)
+
+## 2026-11-16
+
+- **What I asked:** Tick off and move everything in TODO.md that is already done.
+- **What Claude wrote:** Changed TODO.md only. Ticked off 5 Section 1 tasks and moved them to Done, dated 2026-11-15: docs folder, `locked` folder, "What I changed" lines, requirements.txt and README.md. Checked first that each file exists. Left everything else unticked, because it isn't finished yet: the brief in CLAUDE.md, reading CLAUDE.md (only I know if I did it), all of Section 2, Section 3 (the "My reason" lines in PROTOCOL.md are still empty and PROTOCOL.md isn't committed) and the .venv rebuild (still Python 3.9). I asked for this, so it is an exception to the "only I tick tasks off" rule.
+- **What I checked:** (I checked what it had ticked off.)
+- **What I changed:** (I tickcked off more tasks and and then asked another question (see below))
+
+## 2026-11-16
+
+- **What I asked:** Recheck TODO.md and tick off everything done, because I have written my reasons in PROTOCOL.md.
+- **What Claude wrote:** Changed TODO.md only. Checked that all 16 "My reason" lines in docs/PROTOCOL.md are filled in, and that PROTOCOL.md is committed (de30a98, 16 Nov) and pushed. Then ticked off all 15 Section 3 tasks and "Add a 6th test date" (2012-06-11 is in line 28), and moved them to Done, dated 2026-11-16. Left these unticked: the get_data.py explanation (it doesn't yet say which dates or where the file is saved), explaining decide(), the chart title, 10 and 30 days, the brief in CLAUDE.md and reading CLAUDE.md. I asked for this, so it is an exception to the "only I tick tasks off" rule.
+- **What I checked:** (Which tasked it ticked off, making sure ones that I had done were in the 'done' section.)
+- **What I changed:** (I added tasks claude had missed)
+
+## 2026-11-16
+
+- **What I asked:** Commit and push everything.
+- **What Claude wrote:** Fixed two formatting slips in docs/PROTOCOL.md that I made while editing: a doubled "My reason:" label in #2, and the change table at the bottom put back into table format. No wording changed. Then committed all changes (backtest engine, STATUS.md, TODO.md, protocol reasons, brief, log) and pushed to GitHub.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)

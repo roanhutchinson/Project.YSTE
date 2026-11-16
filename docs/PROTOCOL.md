@@ -22,13 +22,13 @@ Five deciders. Each one decides, again and again, whether to own a fund or hold 
 
 **Choice:** SPY (the 500 biggest US companies), QQQ (the 100 biggest tech-heavy US companies) and EFA (big companies in Europe, Japan and other countries). 
 
-**My reason:** I chose funds, not single companies, so I'm not picking one outstaning performer and getting a better marketb overall average. SPY: 500 biggest and it is a staple. QQQ: Because they are focused on tech and that is relevant today. EFA: To lookn outside of the States.
+**My reason:** I chose funds, not single companies, so I'm not picking one outstaning performer and getting a better market overall average. Individual reasons: SPY: 500 biggest and it is a staple. QQQ: Because they are focused on tech and that is relevant today. EFA: To lookn outside of the States.
 
 ### 2. Time windows
 
 **Choice:** 6 months each: 1 January to 30 June, and 1 July to 31 December, from 2006 to 2024. That makes 38 windows for each fund. 2005 is not a window, so every decider has enough past prices from the first day.
 
-**My reason:** I chose this over 19 as I believed more windows was better for results.
+**My reason:** Half-year windows give 38 tests instead of 19, so no single period, such as 2008, can decide the result. Six months is still long enough for prices to move, and calendar half-years are fixed and easy to reproduce. The windows are not fully independent, but more of them still lowers the risk that one period drives the outcome.
 
 ### 3. The windows kept back until the end
 
@@ -52,7 +52,7 @@ Five deciders. Each one decides, again and again, whether to own a fund or hold 
 
 **Choice:** 50 days and 200 days (the "golden cross"), instead of 20 and 50.
 
-**My reason:** Better idk, it called the golden cross.
+**My reason:** 50/200 is the most studied rule, so it's a fair test.
 
 ### 7. My main score
 
@@ -64,7 +64,7 @@ Five deciders. Each one decides, again and again, whether to own a fund or hold 
 
 **Choice:** the Wilcoxon signed-rank test. It compares two deciders window by window.
 
-**My reason:** Chose it because it compares two deciders window by window. Doesn't assume the results follow a bell curve. Already in your TODO.
+**My reason:** Chose it because it compares two deciders window by window. Doesn't assume the results follow a bell curve. 
 
 ### 9. The AI model
 
@@ -88,7 +88,7 @@ Five deciders. Each one decides, again and again, whether to own a fund or hold 
 
 **Choice:** the last 120 trading days (about 6 months).
 
-**My reason:** so it sees far back enough into the future to make reasonable decision.
+**My reason:** so it sees far back enough into the past to make reasonable decision.
 
 ### 13. Does the AI know what it holds?
 
@@ -136,4 +136,5 @@ Five deciders. Each one decides, again and again, whether to own a fund or hold 
 
 | Date | What changed | Why |
 |------|--------------|-----|
+| 16/11/26 | Fixed spelling errors & made #6 more clear and concise | To look more polished and precise when presented. |
 
