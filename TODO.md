@@ -131,16 +131,15 @@ Come back here whenever a task uses one of these.
   - It prints a table. The last column says 1 (own SPY) or 0 (hold cash) for each date.
   - Compare it with your guesses. Write one line in your diary, for example: "I got 4 out of 5 right. I got 2009-03-09 wrong because..."
 
----
-
-## Section 0: Quick jobs (no coding)
-
-- [ ] You: Fill in every "What I checked" line in AI_USE_LOG.md
+- [x] You: Fill in every "What I checked" line in AI_USE_LOG.md
   - Open AI_USE_LOG.md. Find every place that says (fill in).
   - Replace each one with what you did to check that piece of work. For example: "Opened Data/SPY.csv. It has 5033 rows. 3 prices matched Yahoo."
   - If you did not check something, write "Not checked". Being honest here matters to the judges.
 
-- [ ] You: Tick off Section 0, then commit and push
+- [x] You: Tick off Section 0, then commit and push
+---
+
+## Section 0: Quick jobs (no coding)
 
 ---
 
@@ -300,6 +299,14 @@ The backtest engine replays the past day by day, and lets a decider pretend to t
 - [ ] Claude: Write test_cheating.py
   - It proves that the alarm catches your cheating decider.
 
+- [ ] You (coding): Download QQQ and EFA
+  - Open Src/get_data.py. Go to line 7. It says TICKER = "SPY".
+  - Change "SPY" to "QQQ". Keep the quote marks. Save and run `python Src/get_data.py`. It makes Data/QQQ.csv.
+  - Do the same with "EFA". It makes Data/EFA.csv.
+  - Change it back to "SPY" and save. Don't run it again: that would download SPY again and replace the copy you checked.
+  - Check 3 prices in each new file against Yahoo Finance, the same way you did for SPY. Write what you found in your diary.
+  - When you do the lock task below, lock Data/QQQ.csv and Data/EFA.csv too, one per line.
+
 - [ ] You: Lock Data/SPY.csv
   - Open CLAUDE.md. Under the LOCKED heading, find the line "(No files locked yet. Add one file path per line.)".
   - Replace it with: Data/SPY.csv
@@ -370,6 +377,12 @@ The backtest engine replays the past day by day, and lets a decider pretend to t
 
 ## Section 8: The AI agents
 
+- [ ] Claude: Rebuild .venv on Python 3.15
+  - Your .venv uses Python 3.9. The AI package (anthropic) won't install on 3.9.
+  - Claude explains the plan first. It makes a new .venv with Python 3.15, installs everything again plus the AI package, and updates requirements.txt.
+  - Check: run `python Src/baseline_agent.py`. You should get the same answers as before.
+  - You still turn on Python's tools the same way: `source .venv/bin/activate`
+
 - [ ] You: Get an API key and put it in a file called .env
   - An API key is a secret password that lets your code talk to the AI. Using it costs money.
   - You must be 18 or older to make an account at console.anthropic.com, so a parent or teacher may need to set it up and add payment.
@@ -392,6 +405,10 @@ The backtest engine replays the past day by day, and lets a decider pretend to t
 
 - [ ] You: Freeze those instructions
   - Save them in the `locked` folder. Add the file's path under LOCKED in CLAUDE.md. Commit and push.
+
+- [ ] You: Record and upload the progress video by 5 Dec
+  - Do this by 5 December, even if you haven't reached this task yet. Show whatever is working.
+  - docs/ROADMAP.md lists what the video can show.
 
 - [ ] Claude: Write single_agent.py and run it on 3 test windows
 

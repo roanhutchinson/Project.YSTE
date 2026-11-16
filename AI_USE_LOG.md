@@ -4,94 +4,166 @@
 
 - **What I asked:** Create CLAUDE.md with 5 working rules, create an empty THINGS_I_UNDERSTAND.md, and set up a Python virtual environment (.venv) with pandas, yfinance and matplotlib.
 - **What Claude wrote:** CLAUDE.md (rules, folder list, empty LOCKED section), THINGS_I_UNDERSTAND.md (empty), this log. Ran terminal commands to create .venv and install pandas 2.3.3, yfinance 1.2.0, matplotlib 3.9.4.
-- **What I checked:** (fill in)
+- **What I checked:** (That everytyhing was the way I wanted it to be.)
+- **What I changed:** (Nothing)
 
 ## 2026-10-11
 
 - **What I asked:** Write Src/get_data.py to download daily SPY prices (2005-01-01 to 2025-01-01) with yfinance, keep Date and Close, save to Data/SPY.csv, and print the row count, first 3 rows and last 3 rows. Chose adjusted close.
 - **What Claude wrote:** Src/get_data.py (about 30 lines). Ran it: saved Data/SPY.csv with 5033 rows, from 2005-01-03 to 2024-12-31.
-- **What I checked:** (fill in)
+- **What I checked:** (That the prices matched the ones I checked myself on yfinance)
+- **What I changed:** (Nothing)
 
 ## 2026-10-11
 
 - **What I asked:** Make a Tasks folder with a to-do list I can tick off, with a To do section and a Done section, and fill it with my next tasks.
 - **What Claude wrote:** Tasks/TO_DO.md (6 tasks to do, 2 already done, with how-to instructions at the top). Added the Tasks/ folder to the Folders list in CLAUDE.md.
-- **What I checked:** (fill in)
+- **What I checked:** (That the file was created)
+- **What I changed:** (Nothing yet)
 
 ## 2026-10-12
 
 - **What I asked:** Create TODO.md in the project root with my exact text: Done list, Up next tasks (baseline agent → backtest engine → look-ahead check → cheating test → metrics → comparison), Locked section, and Manual checks.
 - **What Claude wrote:** TODO.md, copied word for word. Flagged that plot_prices.py / Results/spy_prices.png are listed as done but do not exist yet.
-- **What I checked:** (fill in)
+- **What I checked:** (That it matched my requirements.)
+- **What I changed:** (Nothing)
 
 ## 2026-10-12
 
 - **What I asked:** Fix three problems in TODO.md: plot_prices.py was listed as done but doesn't exist; there were two to-do lists; the backtest check said € instead of $.
 - **What Claude wrote:** Moved plot_prices.py to the top of "Up next" and marked the .gitignore rename as done. Added a "My own jobs" section with the leftover tasks from Tasks/TO_DO.md, then deleted the Tasks folder. Changed €10,000 to $10,000. Updated the CLAUDE.md folder list to point to TODO.md.
-- **What I checked:** (fill in)
+- **What I checked:** (Nothing)
+- **What I changed:** (Nothing)
 
 ## 2026-10-12
 
 - **What I asked:** Write Src/plot_prices.py (line chart of SPY close saved to Results/spy_prices.png) and Src/baseline_agent.py (decide(past_prices) returns 1 if 20-day moving average > 50-day moving average, else 0; test on 5 dates).
 - **What Claude wrote:** Src/plot_prices.py (about 25 lines). Ran it: saved Results/spy_prices.png. Src/baseline_agent.py (about 35 lines). Ran it on 2007-06-01, 2008-10-15, 2009-03-09, 2009-08-03 and 2020-03-23 and printed both averages and the decision for each.
-- **What I checked:** (fill in — did my paper predictions match?)
+- **What I checked:** (my paper predictions matched)
+- **What I changed:** (I later changed the model to 50 200)
 
 ## 2026-10-14
 
 - **What I asked:** Commit everything to git ("Day 1: data pipeline and baseline agent"), explain how to push to GitHub so it shows as a contribution, and explain my next steps.
 - **What Claude wrote:** Git commit cca731c with all project files (.venv correctly left out). Push instructions and a plain-English explanation of the next steps in TODO.md.
-- **What I checked:** (fill in — did the green square appear on my GitHub profile?)
+- **What I checked:** (green square appeared on my GitHub profile)
+- **What I changed:** (After this, i lkearnt how to commit and push)
 
 ## 2026-10-15
 
 - **What I asked:** Rewrite TODO.md with shorter, simpler tasks covering the same work plus every improvement Claude could find, with some coding for me and understanding checks throughout.
 - **What Claude wrote:** New TODO.md: 10 sections following the brief's build order, tasks marked 👤 (me), 🤖 (Claude) or 🧠 (understanding check). Added improvements: requirements.txt, README, pre-registration commit, decision frequency / API cost, hiding dates from the AI, locking SPY.csv, fixed random seed, tiny-number metric tests.
-- **What I checked:** (fill in)
+- **What I checked:** (If the file had changed)
+- **What I changed:** (Nothing changed)
 
 ## 2026-10-16
 
 - **What I asked:** Explain TODO.md: list everything in the order I should do it, and explain how to do even the simplest steps.
 - **What Claude wrote:** A step-by-step walkthrough in the chat (no files changed apart from this log entry). Noticed the Day 1 commit isn't on GitHub yet and that the project brief isn't saved in the project folder.
-- **What I checked:** (fill in)
+- **What I checked:** (Read it)
+- **What I changed:** (Nothoing Changed)
 
 ## 2026-10-16
 
 - **What I asked:** Put the step-by-step guide into TODO.md, in the simplest language, with no emojis.
 - **What Claude wrote:** Rewrote TODO.md: a "How to do the basic things" section (opening files, saving, the terminal, running Python, commit and push, ticking off tasks, asking Claude), then every task in order, each with how-to steps underneath. Tasks are labelled You, Claude or Think instead of emojis. No tasks were ticked off, and the Done list is unchanged.
-- **What I checked:** (fill in)
+- **What I checked:** (Readn it)
+- **What I changed:** (Not really a change but i started working on Section 0)
 
 ## 2026-10-21
 
 - **What I asked:** A full summary of my project progress, and a plan for 15:00 to 20:00 tonight (including GitHub uploads) that I can import into Google Calendar.
 - **What Claude wrote:** A progress summary in the chat. A calendar file, ~/Downloads/YSTE_evening_2026-10-21.ics, with 12 time blocks (4 GitHub uploads, 2 breaks), made by a small script outside the project folder. No project files changed apart from this log entry.
-- **What I checked:** (fill in)
+- **What I checked:** (Read it)
+- **What I changed:** (Nothing changed)
 
 ## 2026-11-02
 
 - **What I asked:** A full plan for the rest of the project that I can paste into Claude in Cowork, so it puts my work sessions into Google Calendar (I lost midterm week because I was in the Gaeltacht).
 - **What Claude wrote:** A paste-in prompt in the chat: 10 weeks from Nov 2 to the exhibition, 3 sessions a week matched to the tasks in TODO.md, and rules telling Cowork to check my calendar for clashes and show me the schedule before adding anything. No project files changed apart from this log entry.
-- **What I checked:** (fill in)
+- **What I checked:** (Read it)
+- **What I changed:** (Put it into a seperate claude chat so i can haev a plan to work towards)
 
 ## 2026-11-06
 
 - **What I asked:** A clear roadmap of the major milestones for the project.
 - **What Claude wrote:** A table of 9 milestones (0 to 8) in the chat, each with a target date, a "done when" check and its status, plus the deadlines that can't move. No project files changed apart from this log entry.
-- **What I checked:** (fill in)
+- **What I checked:** (Read them, but kinda forget them freisin)
+- **What I changed:** (tada, faic)
 
 ## 2026-11-13
 
 - **What I asked:** Improve baseline_agent.py, tell me what I need to do next, and explain how the 4 team agents will be loaded, who writes their code and how they talk to each other.
 - **What Claude wrote:** An explanation in the chat. Recommended leaving baseline_agent.py unchanged (changing the rule now would be tuning). Found 3 wrong line numbers in TODO.md. Explained the team design (role instructions frozen in the locked folder, agents taking turns, each giving a vote), who writes which part, a rough API cost table and a to-do list. Proposed TODO.md changes and is waiting for "go". No project files changed apart from this log entry.
-- **What I checked:** (fill in)
+- **What I checked:** (Left it unchnaged)
+- **What I changed:** (I noted that I wanted to change baseline_agent.py later, fron 0,1 to -1, 0, +1. also that i wanted to load up other ETFs)
 
 ## 2026-11-14
 
 - **What I asked:** go: make the 3 TODO.md changes Claude proposed on 2026-11-13.
 - **What Claude wrote:** Changed TODO.md only. Fixed 3 wrong line numbers for baseline_agent.py in Sections 2 and 4. Added 5 decisions to Section 3: why 20 and 50 days, how many past days the AI sees, whether the AI knows what it holds, the order the team talks in, and how many times to repeat each AI run. In Section 8, added "Claude: Write ask_agent.py", and replaced "Claude: Write multi_agent.py" with a coding task for me (team_decide(), hints only) and a Claude task to check it and run the team. Nothing was ticked off, and baseline_agent.py was not changed. Noticed that GitHub has one commit this computer doesn't have (Update baseline_agent.py, 2026-10-23, which only changes line 1) and that the diary file is still empty on disk.
-- **What I checked:** (fill in)
+- **What I checked:** (nothing)
+- **What I changed:** (nada)
 
 ## 2026-11-14
 
 - **What I asked:** Explain how to sync changes, and the difference between the Project YSTE and Project.YSTE folders.
 - **What Claude wrote:** An explanation in the chat. Project.YSTE (with a dot) is the real project, copied from GitHub. Project YSTE (with a space) is only the folder around it: it holds an empty git repo with no GitHub link, a spare .venv, an empty Data folder and my YSTE 2027 handbook. Recommended opening Project.YSTE directly in VS Code, and gave the steps to sync: download the GitHub change first, then commit, then upload. No project files changed apart from this log entry.
-- **What I checked:** (fill in)
+- **What I checked:** (How to do)
+- **What I changed:** (I synced changes, and opened up Project.YTSE directly.)
+
+## 2026-11-15
+
+- **What I asked:** go: do Section 1 (requirements.txt, README, docs folder, locked folder, "What I changed" lines) and help me make my Section 3 decisions quickly, with the estimated AI cost shown for each choice. Also a plan for tonight and a roadmap with milestones, including the progress video on 5 December.
+- **What Claude wrote:** requirements.txt (exact versions of pandas, numpy, matplotlib, yfinance). A new README.md. locked/README.md. docs/METRICS.md (formulas for daily return, total return, Sharpe ratio, max drawdown and turnover; recency and herding left for me). docs/PROJECT_BRIEF.md (research question only; my full brief still needs pasting in). docs/ROADMAP.md (milestones to the exhibition, including the 5 December video). Added a "What I changed" line to all 16 earlier log entries. Asked me 16 Section 3 questions, each with options, a suggested answer and a rough cost. I chose every answer myself; I disagreed with the suggestion 4 times (3 funds instead of SPY only, 120 past days instead of 60, 6-month windows instead of 1-year, and 50/200 days instead of 20/50). Claude gave no suggestion for the model; I chose Sonnet. Claude wrote docs/PROTOCOL.md from my answers, but left every "My reason" line empty for me to write in my own words. Claude also added a short list of smaller technical rules to PROTOCOL.md for me to check. No code was written or changed. Nothing in TODO.md was ticked off.
+- **What I checked:** (I read new files.)
+- **What I changed:**  (Made my decisions on all the things for the project)
+
+## 2026-11-15
+
+- **What I asked:** Fix the layout of docs/ROADMAP.md.
+- **What Claude wrote:** Changed docs/ROADMAP.md only. Replaced the wide table with a short table (date and milestone name only), and put each milestone's "done when" list under its own heading. Added two details that were implied before: "Single agent and team run on 3 test windows" (milestone 5) and "Every decider run on every window" (milestone 6). The dates and other content are the same.
+- **What I checked:** (That it was readable)
+- **What I changed:** (I added spaces and adjusted the window size)
+
+## 2026-11-15
+
+- **What I asked:** Add 3 tasks to TODO.md: "Download QQQ and EFA" (Section 4), "Rebuild .venv on Python 3.15" (Section 8) and "Record and upload the progress video by 5 Dec". Also explain why Sync Changes fails with a message about the git log.
+- **What Claude wrote:** Changed TODO.md only. Added "You (coding): Download QQQ and EFA" just before the lock task in Section 4, with steps. Added "Claude: Rebuild .venv on Python 3.15" as the first task in Section 8. Added "You: Record and upload the progress video by 5 Dec" after "Freeze those instructions" in Section 8. Nothing was ticked off. Explained the sync problem in the chat: GitHub has a commit from 23 October (Update baseline_agent.py, which only changes line 1) that this computer doesn't have, and this computer has a commit GitHub doesn't have, so they must be joined before pushing. Checked that the two commits don't clash. Claude did not run git pull, commit or push.
+- **What I checked:** (That the updated tasks were there in the way I wanted them to be)
+- **What I changed:** (Nothing changed)
+
+## 2026-11-15
+
+- **What I asked:** fix git (the join command didn't work when I typed it).
+- **What Claude wrote:** No files written. Ran `git pull --no-rebase --no-edit`, which joined GitHub's 23 October commit (Update baseline_agent.py, line 1 only) with my "Commit done on 15/11/2026" commit. Git made a merge commit (18ddbd5) automatically, with no clashes. Ran baseline_agent.py afterwards: it still works and gives the same 5 answers. Claude did not push.
+- **What I checked:** (I didnt check as I trusted the answer I read from Claude)
+- **What I changed:** (Nothing changed)
+
+## 2026-11-16
+
+- **What I asked:** Fix baseline_agent.py (I thought I had already).
+- **What Claude wrote:** An explanation in the chat. I had already switched baseline_agent.py to 50 and 200 days myself (lines 1, 7, 8 and 35-37). Claude found one thing left: the column titles on line 32 still say MA20 and MA50, and told me how to fix it. Claude did not change the file. Also noticed that the Section 2 task "Try 10 and 30 days" in TODO.md still says to change back to 20 and 50, and offered to fix that.
+- **What I checked:** (I made the fix, but it didnt work so i asked again)
+- **What I changed:** (the days mentioned above)
+
+## 2026-11-16
+
+- **What I asked:** Why running baseline_agent.py gives "can't open file ... No such file or directory".
+- **What Claude wrote:** An explanation in the chat. I had already fixed line 32 myself (MA50 and MA200). The error came from VS Code's Run button, which put the file path inside two sets of quote marks because the folder name "Project YSTE" has a space. Fix: type `python Src/baseline_agent.py` in the terminal instead. No files changed apart from this log entry.
+- **What I checked:** (I typed python Src/baseline_agent.py into the terminal)
+- **What I changed:** (I stopped using the run button on the baselin agent and I started using the command in the terminal instead.)
+
+## 2026-11-16
+
+- **What I asked:** Fully explain baseline_agent.py line by line so I know what to say to my project manager.
+- **What Claude wrote:** A line-by-line explanation in the chat, in simple words. No code changed. Only this log entry was added.
+- **What I checked:** (Read through the response, but wanted more detail.)
+- **What I changed:** (I sent another message (see below))
+
+## 2026-11-16
+
+- **What I asked:** Explain every single idea in baseline_agent.py (e.g. what a "short window" is) so I can answer any question.
+- **What Claude wrote:** A longer explanation in the chat covering the finance ideas (SPY, moving averages, windows, crossovers, baseline), the Python ideas (imports, functions, lists, slicing, f-strings, `__name__`), and the weak points of the rule. Claude ran baseline_agent.py to use the real output as examples. No code changed. Only this log entry was added.
+- **What I checked:** (I read through Claude's response, notiung evrything i undertsood already and solidifying newer topics.)
+- **What I changed:** (I didn't change anything fully, i just tweaked some settings such as the short and long window back and forth.)

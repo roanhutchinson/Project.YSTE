@@ -1,0 +1,6 @@
+# Python tools this project uses, with exact versions. Made for Python 3.9.
+# Install them with: pip install -r requirements.txt
+pandas==2.3.3
+numpy==2.0.2
+matplotlib==3.9.4
+yfinance==1.2.0
