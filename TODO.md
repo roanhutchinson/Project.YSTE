@@ -179,6 +179,14 @@ Come back here whenever a task uses one of these.
   - Then change them back to 20 and 50. Save and run it again to make sure you get the old answers.
   - Why change them back? Picking the numbers that happen to work best on your data is a kind of cheating, called "tuning". This task is only for learning.
 
+
+- [x] You (coding): Download QQQ and EFA (2026-11-16)
+  - Open Src/get_data.py. Go to line 7. It says TICKER = "SPY".
+  - Change "SPY" to "QQQ". Keep the quote marks. Save and run `python Src/get_data.py`. It makes Data/QQQ.csv.
+  - Do the same with "EFA". It makes Data/EFA.csv.
+  - Change it back to "SPY" and save. Don't run it again: that would download SPY again and replace the copy you checked.
+  - Check 3 prices in each new file against Yahoo Finance, the same way you did for SPY. Write what you found in your diary.
+  - When you do the lock task below, lock Data/QQQ.csv and Data/EFA.csv too, one per line.
 ---
 
 ## Section 0: Quick jobs (no coding)
@@ -295,14 +303,6 @@ The backtest engine replays the past day by day, and lets a decider pretend to t
 
 - [ ] Claude: Write test_cheating.py
   - It proves that the alarm catches your cheating decider.
-
-- [ ] You (coding): Download QQQ and EFA
-  - Open Src/get_data.py. Go to line 7. It says TICKER = "SPY".
-  - Change "SPY" to "QQQ". Keep the quote marks. Save and run `python Src/get_data.py`. It makes Data/QQQ.csv.
-  - Do the same with "EFA". It makes Data/EFA.csv.
-  - Change it back to "SPY" and save. Don't run it again: that would download SPY again and replace the copy you checked.
-  - Check 3 prices in each new file against Yahoo Finance, the same way you did for SPY. Write what you found in your diary.
-  - When you do the lock task below, lock Data/QQQ.csv and Data/EFA.csv too, one per line.
 
 - [ ] You: Lock Data/SPY.csv
   - Open CLAUDE.md. Under the LOCKED heading, find the line "(No files locked yet. Add one file path per line.)".

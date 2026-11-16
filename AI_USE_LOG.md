@@ -188,3 +188,31 @@
 - **What Claude wrote:** Fixed two formatting slips in docs/PROTOCOL.md that I made while editing: a doubled "My reason:" label in #2, and the change table at the bottom put back into table format. No wording changed. Then committed all changes (backtest engine, STATUS.md, TODO.md, protocol reasons, brief, log) and pushed to GitHub.
 - **What I checked:** (fill in)
 - **What I changed:** (fill in)
+
+## 2026-11-16
+
+- **What I asked:** I downloaded QQQ and EFA myself. Add that to Done. Also: does it matter that the prices are slightly off Yahoo's, and should I download them again?
+- **What Claude wrote:** Changed TODO.md only: moved "Download QQQ and EFA" to Done, dated today. Checked that Data/QQQ.csv and Data/EFA.csv each have 5033 days from 2005-01-03 to 2024-12-31, the same as SPY. Explained in the chat that a few cents' difference from Yahoo is normal for adjusted prices, that the engine only uses day-to-day changes so the level doesn't matter, and that re-downloading would give slightly different numbers again, which is the reason for locking. Advised not to re-download. Noted that get_data.py still says TICKER = "EFA".
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-11-16
+
+- **What I asked:** go: fix simple_deciders.py and anything else Claude is sure about. I'll tick tasks off myself. I also admitted I checked the EFA prices against the QQQ table by mistake.
+- **What Claude wrote:** simple_deciders.py: swapped the returns so always_buy gives 1 and always_hold_cash gives 0, and fixed the line 1 comment and both docstrings. Ran it: prints 1 then 0. get_data.py line 7: changed TICKER back from "EFA" to "SPY" (did not run it, so Data/SPY.csv is unchanged). Gave me 3 EFA prices from Data/EFA.csv to recheck against Yahoo's EFA page: 2005-06-15 (28.17), 2012-06-11 (31.03), 2024-06-14 (72.98). Nothing ticked off in TODO.md.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-11-16
+
+- **What I asked:** When was everything logged? I'm behind on my diary.
+- **What Claude wrote:** A list in the chat of the days I worked on the project since my last diary entry (23 Oct), taken from AI_USE_LOG.md, git commit times and file save times. No files changed apart from this log entry. My diary entries are my own words.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-11-16
+
+- **What I asked:** Commit and push everything.
+- **What Claude wrote:** No files changed. Committed and pushed: Data/QQQ.csv, Data/EFA.csv, Src/simple_deciders.py, my LOCKED list in CLAUDE.md, TODO.md and this log.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
