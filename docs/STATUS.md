@@ -36,3 +36,6 @@
 - Behind the roadmap a bit. Sections 1-3 were due 15 Nov, finished 16 Nov. Engine was due 22 Nov, done early, so about even.
 - Claude has written a lot of the code so far. I'm catching up by writing the small functions myself and being able to explain every file in my own words. I can understand it after it has been written.
 - Fallback if short on time: run SPY only first, add QQQ and EFA after.
+
+# NEXT ITERATION
+- 0,1 changes to you know what

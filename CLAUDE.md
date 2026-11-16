@@ -19,6 +19,6 @@ Instructions for Claude when working on this Young Scientist project.
 5. Keep files small: one job per file.
 
 ## LOCKED
-/Users/roanhutchinson/Project YSTE/Project.YSTE/Data/EFA.csv
-/Users/roanhutchinson/Project YSTE/Project.YSTE/Data/QQQ.csv
-/Users/roanhutchinson/Project YSTE/Project.YSTE/Data/SPY.csv
+Data/EFA.csv
+Data/QQQ.csv
+Data/SPY.csv

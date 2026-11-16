@@ -184,15 +184,64 @@
 
 ## 2026-11-16
 
+- **What I asked:** Is backtest_engine.py built? If not, explain it, plan it and build it.
+- **What Claude wrote:** Nothing built yet. Claude explained in the chat what a backtest engine is and gave the plan for Src/backtest_engine.py: run_backtest(prices, decider, start, end) replays a window day by day, asks the decider on the first day and every 5 trading days with all prices from 2005 up to that day, charges 0.1% per switch, earns the next day's change, starts in cash with $10,000, and returns a day-by-day table. Scores and the look-ahead alarm are left for their own tasks. Waited for me to type "go". (This entry was lost when an old copy of this log was saved over it, and was put back on 2026-11-16.)
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-11-16
+
+- **What I asked:** go (build the backtest engine). Also asked whether the baseline could give -1, 0, +1 instead, and said I should download QQQ and EFA soon.
+- **What Claude wrote:** New file Src/backtest_engine.py (about 70 lines): load_prices(ticker) reads Data/<ticker>.csv; run_backtest(data, decider, start, end) replays a window day by day, asks the decider on day 1 and every 5 trading days with every price from 2005 up to that day, charges 0.1% per switch, earns the next day's change, starts in cash with $10,000, and returns a table with Date, Price, Position, Switch, Return and Value. The test at the bottom runs the baseline on Jan-Jun 2008 (stays in cash, $10,000.00) and Jul-Dec 2009 (in the fund all window, 1 switch, $12,386.56). Claude checked the 2009 number by hand and got $12,386.91, 35 cents more. The difference is because METRICS.md takes the fee off the day's return, while the hand check multiplied by 0.999 separately. The engine follows METRICS.md. Claude advised keeping 1/0 rather than -1/0/+1 (-1 means shorting, which PROTOCOL.md doesn't allow) and left baseline_agent.py unchanged. (This entry was lost when an old copy of this log was saved over it, and was put back on 2026-11-16.)
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-11-16
+
+- **What I asked:** A plan of my own tasks for the rest of the day until 19:00, in the chat, so I can add times myself.
+- **What Claude wrote:** A list in the chat of 14 tasks from TODO.md with rough times (about 3 hours). No files changed.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-11-16
+
+- **What I asked:** Change the plan so today focuses on being ready for a check-in with my project manager.
+- **What Claude wrote:** A reordered list in the chat: status note and protocol fixes first, then visible progress (simple deciders, QQQ and EFA, locking, log checks, commit), then learning tasks. Also a list of likely manager questions. No files changed.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-11-16
+
 - **What I asked:** Commit and push everything.
 - **What Claude wrote:** Fixed two formatting slips in docs/PROTOCOL.md that I made while editing: a doubled "My reason:" label in #2, and the change table at the bottom put back into table format. No wording changed. Then committed all changes (backtest engine, STATUS.md, TODO.md, protocol reasons, brief, log) and pushed to GitHub.
+- **What I checked:** (If what I wanted was commited)
+- **What I changed:** (Nothing)
+
+## 2026-11-16
+
+- **What I asked:** My planner app says to do the paper guess and write the two deciders. Explain it, and is it worth doing?
+- **What Claude wrote:** An explanation in the chat of the paper guess and why always_buy and always_hold_cash are controls. Pointed out they must return the numbers 1 and 0, not words. Gave hints, not code. No files changed.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-11-16
+
+- **What I asked:** Where do I write the simple deciders and how? Then: explain in more detail, do I need a path and imports, nothing came back when I ran it, and what do 1 and 0 mean when it printed.
+- **What Claude wrote:** Explanations and hints in the chat: put them in a new file Src/simple_deciders.py; a fill-in-the-blanks template (no finished code); no Path or pandas needed because the deciders never open a file; "nothing came back" was because the file was not saved yet. When I ran it, Claude read my file and pointed out the 1 and 0 were swapped. I wrote simple_deciders.py myself. No files changed by Claude.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-11-16
+
+- **What I asked:** Fully fix simple_deciders.py and fully explain what 1 and 0 mean.
+- **What Claude wrote:** A full explanation in the chat: 1 = own the fund, 0 = hold cash, and they work as multipliers in daily_return = position x change - fee x switch. Listed the 4 changes to make and waited for "go". No files changed.
 - **What I checked:** (fill in)
 - **What I changed:** (fill in)
 
 ## 2026-11-16
 
 - **What I asked:** I downloaded QQQ and EFA myself. Add that to Done. Also: does it matter that the prices are slightly off Yahoo's, and should I download them again?
-- **What Claude wrote:** Changed TODO.md only: moved "Download QQQ and EFA" to Done, dated today. Checked that Data/QQQ.csv and Data/EFA.csv each have 5033 days from 2005-01-03 to 2024-12-31, the same as SPY. Explained in the chat that a few cents' difference from Yahoo is normal for adjusted prices, that the engine only uses day-to-day changes so the level doesn't matter, and that re-downloading would give slightly different numbers again, which is the reason for locking. Advised not to re-download. Noted that get_data.py still says TICKER = "EFA".
+- **What Claude wrote:** Changed TODO.md only: moved "Download QQQ and EFA" to Done, dated today. Checked that Data/QQQ.csv and Data/EFA.csv each have 5033 days from 2005-01-03 to 2024-12-31, the same as SPY. Explained in the chat that a few cents' difference from Yahoo is normal for adjusted prices, that the engine only uses day-to-day changes so the level doesn't matter, and that re-downloading would give slightly different numbers again, which is the reason for locking. Advised not to re-download. Noted that get_data.py still said TICKER = "EFA".
 - **What I checked:** (fill in)
 - **What I changed:** (fill in)
 
@@ -206,13 +255,41 @@
 ## 2026-11-16
 
 - **What I asked:** When was everything logged? I'm behind on my diary.
-- **What Claude wrote:** A list in the chat of the days I worked on the project since my last diary entry (23 Oct), taken from AI_USE_LOG.md, git commit times and file save times. No files changed apart from this log entry. My diary entries are my own words.
+- **What Claude wrote:** A list in the chat of the days I worked on the project since my last diary entry (23 Oct), taken from AI_USE_LOG.md, git commit times and file save times. No files changed. My diary entries are my own words.
 - **What I checked:** (fill in)
 - **What I changed:** (fill in)
 
 ## 2026-11-16
 
 - **What I asked:** Commit and push everything.
-- **What Claude wrote:** No files changed. Committed and pushed: Data/QQQ.csv, Data/EFA.csv, Src/simple_deciders.py, my LOCKED list in CLAUDE.md, TODO.md and this log.
+- **What Claude wrote:** No files changed. Committed and pushed (5faa143): Data/QQQ.csv, Data/EFA.csv, Src/simple_deciders.py, my LOCKED list in CLAUDE.md, TODO.md and this log. Pointed out that my LOCKED list uses full /Users/... paths instead of short ones like Data/SPY.csv.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-11-16
+
+- **What I asked:** Is the whole project 0/1, or could it all be -1/0/1? Think it through properly.
+- **What Claude wrote:** An explanation in the chat. Everything is 0/1 right now (PROTOCOL.md, METRICS.md, the engine, the deciders). Claude explained the two things -1/0/1 could mean (sell/hold/buy actions, or short/cash/own positions), what would have to change for each, and the pros and cons. Recommended keeping 0/1 for the main experiment and naming long/short as "further work". No files changed.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-11-16
+
+- **What I asked:** None of these messages are getting into the AI use log. Make it up to date with everything that should be there.
+- **What Claude wrote:** Found that the entries had been written, but were wiped twice when an old copy of this log open in VS Code was saved over the file. Put back all lost entries from git and from this chat, and added entries for chat-only answers that were never logged. Kept every "What I checked" line I had filled in. Did not add the two answers I asked not to log (the whole-project brief and STATUS.md).
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-11-16
+
+- **What I asked:** I'm burnt out. Make the last hour light: focus on THINGS_I_UNDERSTAND.md and being able to explain every file in Src. Make tasks for my planner and give me the pitch.
+- **What Claude wrote:** THINGS_I_UNDERSTAND.md: kept my get_data.py entry and added a heading for each of the 5 files in Src, each with 2-4 questions and the line numbers to look at. Questions only, no answers; the answers are mine to write. In the chat: a planner list from 18:10 to 19:00 and a 30-second pitch updated with today's progress.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-11-16
+
+- **What I asked:** Make any edits needed, like making sure TODO.md is up to date, then commit and push.
+- **What Claude wrote:** TODO.md only. Moved 9 finished items to Done, after checking each one: the get_data.py and decide() explanations (now in THINGS_I_UNDERSTAND.md), all of Section 3 (reasons in PROTOCOL.md, committed in de30a98), the engine plan and run_backtest(), always_buy and always_hold_cash, and locking the 3 price files. Replaced the old "Lock Data/SPY.csv" task with a new one: recheck 3 EFA prices against Yahoo's EFA page. Left unticked: the paper guess, the "next day's change" explanation and the backtest_engine.py note. Then committed and pushed everything except an empty file called "useful?".
 - **What I checked:** (fill in)
 - **What I changed:** (fill in)

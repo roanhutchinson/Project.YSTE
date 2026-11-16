@@ -187,6 +187,17 @@ Come back here whenever a task uses one of these.
   - Change it back to "SPY" and save. Don't run it again: that would download SPY again and replace the copy you checked.
   - Check 3 prices in each new file against Yahoo Finance, the same way you did for SPY. Write what you found in your diary.
   - When you do the lock task below, lock Data/QQQ.csv and Data/EFA.csv too, one per line.
+
+- [x] Think: Explain get_data.py in your own words (2026-11-16)
+- [x] Think: Explain `decide()` in your own words, under `## baseline_agent.py` in THINGS_I_UNDERSTAND.md (2026-11-16)
+- [x] You: All 15 Section 3 decisions, with reasons, in docs/PROTOCOL.md (2026-11-16)
+- [x] You: Commit PROTOCOL.md before you run any AI (de30a98, 2026-11-16)
+- [x] Claude: Explain the plan for backtest_engine.py (2026-11-16)
+- [x] Claude: Write `run_backtest()` in Src/backtest_engine.py (2026-11-16)
+- [x] You (coding): Write `always_buy(past_prices)` in Src/simple_deciders.py (2026-11-16)
+- [x] You (coding): Write `always_hold_cash(past_prices)` in Src/simple_deciders.py (2026-11-16)
+- [x] You: Lock Data/SPY.csv, Data/QQQ.csv and Data/EFA.csv in CLAUDE.md (2026-11-16)
+
 ---
 
 ## Section 0: Quick jobs (no coding)
@@ -199,76 +210,11 @@ Come back here whenever a task uses one of these.
 
 ## Section 2: Understand the code you already have (your first coding)
 
-- [ ] Think: Explain get_data.py in your own words
-  - Open Src/get_data.py. It is only 29 lines long.
-  - Answer three questions: What does it download? For which dates? Where does it save it?
-  - Open THINGS_I_UNDERSTAND.md. Type the heading `## get_data.py`. Write 3 to 5 sentences in your own words. Don't copy Claude's words.
-  - Ask Claude to check what you wrote.
-
-- [ ] Think: Explain `decide()` in your own words
-  - Open Src/baseline_agent.py. The `decide()` function is on lines 16 to 23.
-  - In THINGS_I_UNDERSTAND.md, type the heading `## decide()`. Write a few sentences about what it does.
-
 ---
 
 ## Section 3: Your decisions
 
-For each one, write your choice and a one-line reason in docs/PROTOCOL.md. Ask Claude to explain any of them.
-
-- [ ] You: Which shares to test: only SPY, or a group of several?
-  - More shares gives stronger proof, but means more work and cost.
-
-- [ ] You: Time windows: when each one starts, how long it is, and how far apart they are
-  - A window is a chunk of time you test in. For example: "1 year long, one starting every January from 2006 to 2023".
-
-- [ ] You: Which window to keep back until the end
-  - You don't look at this window until the very end. It works like a final exam.
-
-- [ ] You: How often the AI makes a decision: every day or every week
-  - Every day is about 252 AI calls per year of data. Every week is about 52.
-  - The team of 4 AIs needs 4 times as many calls.
-
-- [ ] You: The trading fee
-  - This is the cost you pay every time you switch between SPY and cash. Right now it is 0.1%.
-
-- [ ] You: Why the baseline agent uses 20 and 50 days
-  - A judge will ask, so write your reason down.
-  - 20 and 50 is a common rule used by traders. Research mostly studies longer averages, like 50 and 200 days (called the "golden cross").
-  - Either is fine. What matters is that you choose now, before you see any results.
-  - If you switch, you only change the two numbers on lines 7 and 8 of baseline_agent.py.
-
-- [ ] You: Your main score and your main test
-  - Pick ONE score to judge by (for example, the Sharpe ratio) and ONE maths test.
-  - You pick them now so you can't choose whichever one looks best later.
-
-- [ ] You: Which AI model and version to use
-  - Write down the exact name, so the same model is used the whole way through.
-
-- [ ] You: Will the "identical voting" test be in the first run?
-  - In this test, all 4 AIs get the same instructions. It shows whether the different roles matter, or just having 4 votes.
-
-- [ ] You: Should the AI see the real dates and the name SPY?
-  - The AI may remember the 2008 crash from what it learned. Showing "Day 1, Day 2..." and hiding the name is fairer.
-
-- [ ] You: How many past days of prices the AI sees each time
-  - For example, the last 60 days. More days gives the AI more to go on, but makes every call cost more.
-  - This matters for your recency bias score, which measures how much the AI copies the last few days.
-
-- [ ] You: Does the AI know whether it currently holds the stock or cash?
-  - Every day starts fresh. The AI doesn't remember yesterday unless the message tells it, for example "You currently hold the stock".
-  - Give the single agent and the team the same answer, so the test is fair.
-
-- [ ] You: The order the team talks in, and what each AI sees
-  - A suggestion: analyst, then risk manager, then contrarian, then portfolio manager.
-  - Each AI sees the price summary and the answers of the AIs before it. The contrarian goes third, so it has something to argue against. The portfolio manager goes last and makes the final decision.
-  - The identical voting test must use exactly the same order. Only the instructions change.
-
-- [ ] You: How many times to repeat each AI run
-  - The AI can give different answers to the same question, and there is no way to switch that off.
-  - Repeating each run, for example 3 times, shows how much the results change. But 3 runs cost 3 times as much.
-
-- [ ] You: Commit PROTOCOL.md before you run any AI
-  - The date on GitHub proves you made your rules before you saw any results.
+All done. See docs/PROTOCOL.md.
 
 ---
 
@@ -277,18 +223,6 @@ For each one, write your choice and a one-line reason in docs/PROTOCOL.md. Ask C
 The backtest engine replays the past day by day, and lets a decider pretend to trade.
 
 - [ ] Think: Guess on paper: if you bought SPY and held it through 2008 and 2009, would $10,000 end up above or below $10,000?
-
-- [ ] Claude: Explain the plan for backtest_engine.py. You type "go" if you agree.
-
-- [ ] Claude: Write `run_backtest()`
-  - It goes through the past one day at a time. It earns the NEXT day's change in price. It charges a fee every time the decision switches.
-
-- [ ] You (coding): Write `always_buy(past_prices)`
-  - It is a function that ignores the prices and always gives back 1.
-  - Look at the first line of `decide()` (line 16 of baseline_agent.py) to see how a function starts. It only needs 2 lines.
-
-- [ ] You (coding): Write `always_hold_cash(past_prices)`
-  - The same, but it always gives back 0.
 
 - [ ] Claude: Check that always_buy gives exactly the same result as buying and holding
 
@@ -304,11 +238,9 @@ The backtest engine replays the past day by day, and lets a decider pretend to t
 - [ ] Claude: Write test_cheating.py
   - It proves that the alarm catches your cheating decider.
 
-- [ ] You: Lock Data/SPY.csv
-  - Open CLAUDE.md. Under the LOCKED heading, find the line "(No files locked yet. Add one file path per line.)".
-  - Replace it with: Data/SPY.csv
-  - Save, then commit and push. Now Claude is not allowed to change that file.
-  - Why: prices from Yahoo can change slightly if you download them again. Locking keeps your copy the same.
+- [ ] You: Recheck 3 EFA prices against Yahoo's EFA page (the first check used the QQQ table)
+  - 2005-06-15 (28.17), 2012-06-11 (31.03), 2024-06-14 (72.98). Use the Adj Close column.
+  - A few cents off is fine. Write what you found in your diary.
 
 ---
 
