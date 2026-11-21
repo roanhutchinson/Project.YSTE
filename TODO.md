@@ -198,6 +198,10 @@ Come back here whenever a task uses one of these.
 - [x] You (coding): Write `always_hold_cash(past_prices)` in Src/simple_deciders.py (2026-11-16)
 - [x] You: Lock Data/SPY.csv, Data/QQQ.csv and Data/EFA.csv in CLAUDE.md (2026-11-16)
 
+- [x] Think: Guess on paper: if you bought SPY and held it through 2008 and 2009, would $10,000 end up above or below $10,000?
+
+- [x] Claude: Check that always_buy gives exactly the same result as buying and holding
+
 ---
 
 ## Section 0: Quick jobs (no coding)
@@ -221,10 +225,6 @@ All done. See docs/PROTOCOL.md.
 ## Section 4: The backtest engine
 
 The backtest engine replays the past day by day, and lets a decider pretend to trade.
-
-- [ ] Think: Guess on paper: if you bought SPY and held it through 2008 and 2009, would $10,000 end up above or below $10,000?
-
-- [ ] Claude: Check that always_buy gives exactly the same result as buying and holding
 
 - [ ] Think: Explain in 2 sentences why we earn the NEXT day's change, not today's
   - Hint: if you decide using today's closing price, could you really have bought at that price?

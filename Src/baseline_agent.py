@@ -1,4 +1,5 @@
 #Baseline agent: hold SPY when the 50-day average is above the 200-day average.
+#python Src/baseline_agent.py
 
 from pathlib import Path
 
