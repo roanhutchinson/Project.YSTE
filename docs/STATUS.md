@@ -38,4 +38,4 @@
 - Fallback if short on time: run SPY only first, add QQQ and EFA after.
 
 # NEXT ITERATION
-- 0,1 changes to you know what
+- Give it news.
