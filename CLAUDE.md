@@ -22,3 +22,4 @@ Instructions for Claude when working on this Young Scientist project.
 Data/EFA.csv
 Data/QQQ.csv
 Data/SPY.csv
+locked/single_agent.md

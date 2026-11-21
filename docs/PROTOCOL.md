@@ -116,6 +116,23 @@ Five deciders. Each one decides, again and again, whether to own a fund or hold 
 
 **My reason:** Cannot afford to put too much money into something that I am not sure how well it will turn out.
 
+### 17. AI settings
+
+**Model:** `claude-sonnet-5-5` only (see #9). If the AI refuses a request, no back-up model is used.
+
+**If a call fails or the AI refuses:** the run stops and the error is reported. No vote is made up, and the position is not filled in.
+
+**Longest answer allowed:** 4,000 tokens.
+
+**Effort level:** chosen from a small test before any real window is run.
+- Test days: 5 decision days in July to December 2005. 2005 is not a test window, so this test never touches a reported result.
+- Each effort level (low, medium, high) is run 3 times on the same 5 days.
+- I choose using only: cost per call, whether every reply is valid, and how often the 3 repeats agree. Never on which level makes the most money, because that would be tuning.
+- Chosen level: ______ (filled in after the test, before any real window is run)
+
+**My reason:** 
+I chose claude-sonnet-5-5... (see #9). If the call fails or the AI refuses, the runs stops because I would need to fix any issues and a blank line is bad for the data. 
+
 ---
 
 ## Smaller rules Claude suggested (read these and change any you disagree with before you commit)
@@ -137,4 +154,4 @@ Five deciders. Each one decides, again and again, whether to own a fund or hold 
 | Date | What changed | Why |
 |------|--------------|-----|
 | 16/11/26 | Fixed spelling errors & made #6 more clear and concise | To look more polished and precise when presented. |
-
+| 21/11/26 | Added #17 AI settings: no back-up model, stop on errors, 4,000 tokens, effort chosen from a 2005 test | Needed before any AI is run. Fixed now, before seeing any AI results. |
