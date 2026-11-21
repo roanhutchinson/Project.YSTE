@@ -1,5 +1,7 @@
 # YSTE To-Do List: Agents vs. Analysts
 
+**Next time, start here:** an adult sets up the API key, a spending limit and `.env`. Then fill in the 21 Nov "What I checked" lines in AI_USE_LOG.md, then run the 2005 effort test (PROTOCOL.md #17).
+
 ## How to use this list
 
 - Do the tasks from top to bottom. Only do the next task that is not ticked.
@@ -202,6 +204,18 @@ Come back here whenever a task uses one of these.
 
 - [x] Claude: Check that always_buy gives exactly the same result as buying and holding
 
+- [x] Claude: Run the baseline agent through the backtest engine for 2008 and 2009 (all 108 test windows, saved in Results/baseline/, 2026-11-21)
+- [x] Claude: Rebuild .venv on Python 3.15 (Python 3.15.0, baseline gives the same 6 answers, 2026-11-21)
+- [x] Claude: Build a "run record" helper (Src/run_record.py, 2026-11-21)
+- [x] Claude: Write ask_agent.py (dry run works; a real call is not tested yet, because there is no .env key, 2026-11-21)
+- [x] You: Write the instructions for the single AI agent (locked/single_agent.md, 2026-11-21)
+- [x] You: Freeze those instructions (under LOCKED in CLAUDE.md, e6310f9, 2026-11-21)
+- [x] You: Recheck 3 EFA prices against Yahoo's EFA page (the first check used the QQQ table)
+  - 2005-06-15 (28.17), 2012-06-11 (31.03), 2024-06-14 (72.98). Use the Adj Close column.
+  - A few cents off is fine. Write what you found in your diary.
+
+---
+
 ---
 
 ## Section 0: Quick jobs (no coding)
@@ -238,11 +252,7 @@ The backtest engine replays the past day by day, and lets a decider pretend to t
 - [ ] Claude: Write test_cheating.py
   - It proves that the alarm catches your cheating decider.
 
-- [ ] You: Recheck 3 EFA prices against Yahoo's EFA page (the first check used the QQQ table)
-  - 2005-06-15 (28.17), 2012-06-11 (31.03), 2024-06-14 (72.98). Use the Adj Close column.
-  - A few cents off is fine. Write what you found in your diary.
 
----
 
 ## Section 5: Scores (metrics)
 
@@ -280,8 +290,6 @@ The backtest engine replays the past day by day, and lets a decider pretend to t
 
 - [ ] Think: Guess: does the baseline agent beat buying and holding in 2008 and 2009?
 
-- [ ] Claude: Run the baseline agent through the backtest engine for 2008 and 2009
-
 - [ ] Claude: Write compare_results.py
   - It prints a table of results and saves a chart to Results/2008_baseline_vs_hold.png.
 
@@ -306,12 +314,6 @@ The backtest engine replays the past day by day, and lets a decider pretend to t
 
 ## Section 8: The AI agents
 
-- [ ] Claude: Rebuild .venv on Python 3.15
-  - Your .venv uses Python 3.9. The AI package (anthropic) won't install on 3.9.
-  - Claude explains the plan first. It makes a new .venv with Python 3.15, installs everything again plus the AI package, and updates requirements.txt.
-  - Check: run `python Src/baseline_agent.py`. You should get the same answers as before.
-  - You still turn on Python's tools the same way: `source .venv/bin/activate`
-
 - [ ] You: Get an API key and put it in a file called .env
   - An API key is a secret password that lets your code talk to the AI. Using it costs money.
   - You must be 18 or older to make an account at console.anthropic.com, so a parent or teacher may need to set it up and add payment.
@@ -320,20 +322,6 @@ The backtest engine replays the past day by day, and lets a decider pretend to t
   - Type ANTHROPIC_API_KEY= and paste your key straight after the = sign. Save.
   - Check: .env should NOT show up in Source Control. Your .gitignore file already keeps it off GitHub.
   - Never paste the key to Claude or anyone else.
-
-- [ ] Claude: Build a "run record" helper
-  - Every time the AI runs, it saves exactly which model and settings were used, and the date.
-
-- [ ] Claude: Write ask_agent.py
-  - It holds one function, `ask_agent()`. It sends one message to the AI and gets back a vote (1 or 0) and a short reason, always in the same format.
-  - It also deals with errors and saves everything in the run record.
-  - The single agent and the team both use it, so they are tested in exactly the same way.
-
-- [ ] You: Write the instructions for the single AI agent
-  - These are plain English instructions that tell the AI what its job is.
-
-- [ ] You: Freeze those instructions
-  - Save them in the `locked` folder. Add the file's path under LOCKED in CLAUDE.md. Commit and push.
 
 - [ ] You: Record and upload the progress video by 5 Dec
   - Do this by 5 December, even if you haven't reached this task yet. Show whatever is working.
