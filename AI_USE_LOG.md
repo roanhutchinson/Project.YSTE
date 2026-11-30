@@ -298,26 +298,37 @@
 
 - **What I asked:** A sprint plan for today's build day (single-agent arm on one window). Then, because there was no feedback from Mr Davis, I asked Claude to make some up and put it in FEEDBACK.md.
 - **What Claude wrote:** A 3-sprint plan in the chat. Claude flagged that the 29 Nov milestone is the baseline chart, not the single agent; that baseline_agent.py has an uncommitted change to 20/80 while PROTOCOL.md says 50/200; and that the API key, the .venv rebuild and my frozen instructions have to come first. Claude would not invent feedback from Mr Davis, so I chose a review from Claude, clearly labelled as Claude's. Claude first wrote a blank question form by mistake, because I typed the wrong option, then replaced it. docs/FEEDBACK.md now has Claude's review: 8 points in order of importance (the unfinished look-ahead alarm, no saved results, thin "What I checked" lines, undefined bias metrics, the API key and .venv blockers, thin protocol reasons, my unfinished explanations and diary, and loose files), plus what's going well. Claude first included a point about baseline_agent.py being changed to 20/80. I had already put it back to 50/200 myself, so Claude removed that point.
+- **What I checked:** (I read to see if everything was possible to complete)
+- **What I changed:** (I removed the API key tasks as theere was no parent near me)
 
 ## 2026-11-21
 
 - **What I asked:** Save the baseline results, and explain why. Can I run big models locally? Then: shouldn't it run on all three ETFs and the whole timeline? Then "go" for all 108 windows.
 - **What Claude wrote:** Explained in the chat why results are saved (side-by-side comparison with the single agent, the 29 Nov chart, scores, evidence). On local models: Claude can't run locally; my Mac (24 GB) can only run small open models; PROTOCOL.md decision 9 fixes claude-sonnet-5-5; Claude advised keeping Sonnet and naming a local model as further work. Then wrote 2 new files. Src/save_results.py has one function that saves one window's table to Results/<name>/<name>_<ticker>_<start>.csv (the single agent will use it too). Src/run_baseline.py runs the 50/200 rule on SPY, QQQ and EFA for every half-year window from 2006 to 2023 (36 per fund) and refuses to run 2024. Ran it on my new Python 3.15 .venv: 108 files, none for 2024. SPY Jan-Jun 2008: 125 rows, in cash every day, $10,000.00. SPY Jul-Dec 2009: $12,386.56, the same as the engine's own test. Average final value: SPY $10,430.17, QQQ $10,615.05, EFA $10,149.72. No other files changed.
-- **What I checked:** ( )
-- **What I changed:** ( )
+- **What I checked:** (I looked at the response and the through the results in Results/baseline. I also checked the memory on my computer. I madw sure my python was 3.15.)
+- **What I changed:** (idek)
 
 ## 2026-11-21
 
 - **What I asked:** Explain and plan run_record.py and ask_agent.py with a dry-run mode. I decided: no back-up model, stop the run on any error or refusal, test effort at low, medium and high then choose, longest answer 4,000 tokens. Also asked for a box to paste into PROTOCOL.md. Then "go".
 - **What Claude wrote:** In the chat: a paste-in #17 "AI settings" section and a change-table row for PROTOCOL.md, with my "My reason" left blank. Claude pointed out that effort must be chosen on cost, valid replies and agreement between repeats, never on profit, and suggested running the effort test on July-December 2005, which is not a test window. Then 2 new files. Src/run_record.py adds one line of JSON per call to Results/run_records/<run>.jsonl: time, model, settings, a fingerprint of the instructions file, the message, the reply, tokens and cost in €. Src/ask_agent.py has ask_agent(): it builds the message (last 120 prices scaled to Day 1 = 100, plus "You currently own the fund" or "hold cash"), calls claude-sonnet-5-5 with my instructions, forces the reply into {"vote": 0 or 1, "reason": ...}, records everything, and stops on any error, refusal or unfinished reply. It refuses to call if the instructions file is empty or not under LOCKED in CLAUDE.md, and if the run has already cost €5. Settings at the top: effort low, 4,000 tokens, Sonnet prices ($2 and $10 per million tokens), a rough euro rate. Added python-dotenv==1.2.4 to requirements.txt (it reads the key from .env). Ran the dry run: it printed my instructions, the 120-day message for SPY on 2008-01-02 and the reply format; no call made, €0.00; one line in Results/run_records/dry_run.jsonl. Tested the safety check: a real call was refused because locked/single_agent.md is not yet under LOCKED. No API call was made.
-- **What I checked:** ( )
-- **What I changed:** ( )
+- **What I checked:** ()
+- **What I changed:** ()
 
 ## 2026-11-21
 
 - **What I asked:** Commit and push (twice), then tick off any tasks I have done in TODO.md, wait for my AI_USE_LOG entries, then commit and push.
 - **What Claude wrote:** Committed and pushed cb456bc (ask_agent, run_record, dry-run record, draft instructions) and e6310f9 (my PROTOCOL.md #17 and locked/single_agent.md under LOCKED). Changed TODO.md only: ticked off 6 tasks and moved them to Done, dated 2026-11-21, after checking each one: running the baseline through the engine (108 files in Results/baseline/), rebuilding .venv (Python 3.15.0, baseline gives the same 6 answers), the run record helper, ask_agent.py (noted that a real call isn't tested yet), writing the single-agent instructions and freezing them. Left unticked: getting the API key (there is no .env file yet), the EFA recheck (my 16 Nov log entry says I rechecked, but the diary doesn't show it), and every Think task. I asked for this, so it is an exception to the "only I tick tasks off" rule.
 - **What I checked:** ( )
-- **What I changed:** ( ) Below it are an empty section for Mr Davis's real feedback and a table for what I'll do. No other files changed.
+- **What I changed:** ( ) 
+
+Below it are an empty section for Mr Davis's real feedback and a table for what I'll do. No other files changed.
+- **What I checked:** ( )
+- **What I changed:** ( )
+
+## 2026-11-24
+
+- **What I asked:** Steps to get an API key; whether €30 of credit is enough; which option to pick in the console's "Connect to the Claude API" box; what a zsh "insecure directories" message meant. Then: add a section to TODO.md about understanding certain files and topics. Then "go".
+- **What Claude wrote:** In the chat: the key steps; a cost estimate (about €0.007 per call, about 44,000 calls for the full experiment, roughly €150 to €350 in total, so €30 is enough for the 2005 effort test and the 3-window trial but not the full run); advice to pick "Your own machine" and sign in with `ant auth login` instead of using a key; the fix `chmod -R go-w /opt/homebrew/share`. I signed in and `ant auth status` showed active. Then changed TODO.md only: added an "Understanding checks" section between Sections 3 and 4 with 13 Think tasks (6 files: backtest_engine.py, simple_deciders.py, run_baseline.py and save_results.py, check_always_buy.py, run_record.py, ask_agent.py; 7 topics: moving-average crossover, look-ahead bias, fee and turnover, tuning, tokens, 3 repeats, control groups). Each one: write it myself in THINGS_I_UNDERSTAND.md, then Claude quizzes me with 3 questions, then the score goes in my diary. Reworded the Section 8 key task to "Sign in to the Claude API with the ant CLI" (not ticked) and updated the "Next time, start here" line. No code changed.
 - **What I checked:** ( )
 - **What I changed:** ( )

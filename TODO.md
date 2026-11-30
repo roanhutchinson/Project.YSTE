@@ -1,6 +1,6 @@
 # YSTE To-Do List: Agents vs. Analysts
 
-**Next time, start here:** an adult sets up the API key, a spending limit and `.env`. Then fill in the 21 Nov "What I checked" lines in AI_USE_LOG.md, then run the 2005 effort test (PROTOCOL.md #17).
+**Next time, start here:** tick off the ant CLI sign-in in Section 8, and check that a monthly spending limit is set in the console. Then fill in the 21 Nov "What I checked" lines in AI_USE_LOG.md, then run the 2005 effort test (PROTOCOL.md #17).
 
 ## How to use this list
 
@@ -236,6 +236,62 @@ All done. See docs/PROTOCOL.md.
 
 ---
 
+## Understanding checks
+
+Do one of these whenever a session has time left over. They don't hold up the sections below.
+
+How each one works:
+- Write your answer in your own words in THINGS_I_UNDERSTAND.md, under a heading with the file or topic name. Don't ask any AI while you write it.
+- Then ask Claude: "quiz me on" and the file or topic. Claude asks 3 questions. Answer without looking.
+- Write your score in your diary, for example: "Quiz on run_record.py: 2 out of 3."
+- Claude never writes these explanations for you.
+
+**Files** (3 to 5 sentences each)
+
+- [ ] Think: Explain backtest_engine.py
+  - The questions are already waiting in THINGS_I_UNDERSTAND.md.
+
+- [ ] Think: Explain simple_deciders.py
+  - The questions are already waiting in THINGS_I_UNDERSTAND.md.
+
+- [ ] Think: Explain run_baseline.py and save_results.py
+  - What do they make, and where do they save it? Open Results/baseline/ to see.
+
+- [ ] Think: Explain check_always_buy.py
+  - What does it prove? Why would your results be wrong if that check failed?
+
+- [ ] Think: Explain run_record.py
+  - What gets written down for every AI call? Why does that help with honesty and with cost?
+
+- [ ] Think: Explain ask_agent.py
+  - What does the AI see? What shape must its reply have?
+  - What do the spending cap and the "frozen" check do?
+
+**Topics** (1 or 2 sentences each)
+
+- [ ] Think: The moving-average crossover
+  - What do the 20 and the 50 mean? When does the baseline say 1?
+
+- [ ] Think: Look-ahead bias
+  - What is it, and why does it make results look better than they really are?
+
+- [ ] Think: The 0.1% fee and turnover
+  - Why does a decider that switches a lot lose money, even if its guesses are good?
+
+- [ ] Think: Tuning
+  - Why are the 2024 windows kept back until the very end?
+
+- [ ] Think: Tokens
+  - What is the difference between input and output tokens? How is the cost of one AI call worked out?
+
+- [ ] Think: Why each AI run is repeated 3 times
+  - Hint: does the AI always give the same answer to the same question?
+
+- [ ] Think: Control groups
+  - Why do always_buy, always_hold_cash and the random decider exist?
+
+---
+
 ## Section 4: The backtest engine
 
 The backtest engine replays the past day by day, and lets a decider pretend to trade.
@@ -314,14 +370,12 @@ The backtest engine replays the past day by day, and lets a decider pretend to t
 
 ## Section 8: The AI agents
 
-- [ ] You: Get an API key and put it in a file called .env
-  - An API key is a secret password that lets your code talk to the AI. Using it costs money.
-  - You must be 18 or older to make an account at console.anthropic.com, so a parent or teacher may need to set it up and add payment.
-  - In the console, click API Keys, then Create Key. Copy the key.
-  - In VS Code, make a new file in the main project folder. Name it exactly `.env` (with the dot at the start).
-  - Type ANTHROPIC_API_KEY= and paste your key straight after the = sign. Save.
-  - Check: .env should NOT show up in Source Control. Your .gitignore file already keeps it off GitHub.
-  - Never paste the key to Claude or anyone else.
+- [ ] You: Sign in to the Claude API with the ant CLI
+  - This lets your code talk to the AI. Using it costs money.
+  - In the console (console.anthropic.com), choose "Your own machine" and follow its steps.
+  - In the terminal, run `ant auth login` and approve it in the browser.
+  - Check: run `ant auth status`. It should show a line marked (active).
+  - No .env file and no key to copy. If you ever do use a key, never paste it to Claude or anyone else.
 
 - [ ] You: Record and upload the progress video by 5 Dec
   - Do this by 5 December, even if you haven't reached this task yet. Show whatever is working.
