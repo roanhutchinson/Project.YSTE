@@ -59,3 +59,88 @@ Before recording:
 - [ ] GitHub commit history open in the browser
 - [ ] One clip per section, 2 takes each
 - [ ] Export as MP4, submit through the link in the email, by 5 Dec
+
+---
+
+## Basic Visual Guide
+
+- Me on the left. Screen and slides on the right.
+- Whenever I mention a score, show its formula on the right (see "On-screen formulas" below).
+- **[SLIDE n]** in the script = put that formula up as I say it.
+
+---
+
+## Script
+
+Hello, my name is Roan Hutchinson, and this is a brief explanation of my project, Agents vs Analysis, for the Stripe Young Scientist & Technology Exhibition 2027.
+My research question for this project was: Do Multi-Agent AI Systems Reduce Behavioural Bias in Automated Investment Decisions?
+To simplify that language down, I am asking if a team of AI agents working together can reduce bias seen in humans, such as herding and recency bias, when making decisions on investment and funds.
+I chose this project because I have an interest in AI in the field of trading and investment.
+With a rise in the use of AI, I believe it to be essential how different factors affect the performance of AI is known.
+My main score for how well the AI agents do will be the Sharpe Ratio. [SLIDE 1]
+That might sound complicated, but it's really not.
+The Sharpe Ratio equals excess return, which is your portfolio's return minus the risk-free rate, all over volatility, the standard deviation of those returns.
+Standard deviation is just how much your results swing up and down on average.
+I will also show the total return [SLIDE 2], max drawdown [SLIDE 3], turnover rate [SLIDE 4], the fee cost [SLIDE 5], herding [SLIDE 6], and recency bias [SLIDE 7].
+All of these formulae were written down before any actual money was spent on runs.
+I chose these so I can see any flaws clearly with my own bias getting in the way.
+NOW I WILL EXPLAIN HOW I MAKE SURE MY TEST IS FAIR.
+BEFORE I RAN ANY AI, I WROTE DOWN ALL THE RULES OF MY EXPERIMENT IN A FILE CALLED PROTOCOL. [show GitHub commit history]
+YOU CAN SEE ON GITHUB THAT I SAVED IT ON THE 16TH OF NOVEMBER, BEFORE ANY RESULTS EXISTED.
+THIS MEANS I CAN'T CHANGE THE RULES LATER TO MAKE MY RESULTS LOOK BETTER.
+MY BACKTEST ENGINE REPLAYS THE PAST DAY BY DAY, AND EVERY TEST STARTS WITH 10,000 DOLLARS. [run backtest_engine.py]
+ON EACH DAY, A DECIDER CAN ONLY SEE PRICES UP TO THAT DAY, NEVER THE FUTURE.
+TO PROVE THAT, I WROTE A DECIDER THAT CHEATS ON PURPOSE BY PEEKING AT TOMORROW'S PRICE. [run test_cheating.py]
+MY LOOK-AHEAD ALARM CAUGHT IT AND STOPPED THE PROGRAM.
+I ALSO KEEP THE 2024 DATA HIDDEN UNTIL THE VERY END, SO I CAN'T TUNE ANYTHING TO FIT IT.
+NEXT IS MY FIRST REAL AI TEST.
+THE AI IS SHOWN 120 DAYS OF PRICES, SCALED SO THAT THE FIRST DAY IS 100.
+IT SEES NO DATES, NO FUND NAME AND NO NEWS, SO IT CAN'T JUST REMEMBER WHAT HAPPENED IN HISTORY.
+IT HAS TO REPLY WITH A VOTE, 1 TO OWN THE FUND OR 0 TO HOLD CASH, AND A ONE-SENTENCE REASON.
+I RAN 45 TEST CALLS ON 2005, WHICH IS NOT ONE OF MY TEST YEARS, TO CHOOSE HOW HARD THE AI SHOULD THINK. [run effort_test.py]
+EVERY REPLY WAS VALID, AND THE WHOLE TEST COST 17 CENT.
+ALL THREE EFFORT LEVELS COST THE SAME AND GAVE THE SAME ANSWERS, SO I CHOSE MEDIUM, TO AVOID LIMITING THE AI'S THINKING.
+2005 WAS A CALM, RISING YEAR, SO THE AI VOTED TO OWN THE FUND EVERY TIME.
+HERE IS ONE OF THE REASONS IT GAVE. [show one reason and read it out]
+FINALLY, WHAT COMES NEXT.
+I WILL BUILD A TEAM OF FOUR AI AGENTS: AN ANALYST, A RISK MANAGER, A CONTRARIAN AND A PORTFOLIO MANAGER.
+THEN I WILL RUN EVERY DECIDER ON ALL 108 TEST WINDOWS, AND USE STATISTICS TO CHECK IF ANY DIFFERENCE IS REAL OR JUST LUCK.
+IF THE AI DOESN'T BEAT THE SIMPLE RULE, THAT IS STILL A REAL RESULT, AND I WILL REPORT IT HONESTLY.
+I USE CLAUDE TO HELP WRITE CODE, AND EVERY PIECE IS RECORDED IN MY AI USE LOG, ALONG WITH WHAT I CHECKED. [show AI_USE_LOG.md]
+THANKS FOR WATCHING.
+
+---
+
+## On-screen formulas
+
+**SLIDE 1: Sharpe Ratio**
+
+    Sharpe Ratio = (portfolio return − risk-free rate) / standard deviation of returns
+
+**SLIDE 2: Total Return**
+
+    Total Return = ((Ending Value − Beginning Value + Income) / Beginning Value) × 100
+
+**SLIDE 3: Max Drawdown**
+
+    drawdown     = (highest value so far − value today) / highest value so far
+    max drawdown = the biggest drawdown in the window
+
+**SLIDE 4: Turnover Rate**
+
+    Turnover Rate = Number of Switches / Total Periods
+
+**SLIDE 5: Fee Cost**
+
+    Total Fee Cost = Number of Switches × 0.001 × Trade Value
+
+**SLIDE 6: Herding**
+
+    agreement rate = (times a member agreed with the earlier votes) / (member votes checked)
+    p              = share of all team votes that are 1
+    chance         = p × p + (1 − p) × (1 − p)
+    herding        = agreement rate − chance
+
+**SLIDE 7: Recency Bias**
+
+    recency = copy rate (last 5 days) − copy rate (last 60 days)

@@ -312,51 +312,58 @@
 
 - **What I asked:** Explain and plan run_record.py and ask_agent.py with a dry-run mode. I decided: no back-up model, stop the run on any error or refusal, test effort at low, medium and high then choose, longest answer 4,000 tokens. Also asked for a box to paste into PROTOCOL.md. Then "go".
 - **What Claude wrote:** In the chat: a paste-in #17 "AI settings" section and a change-table row for PROTOCOL.md, with my "My reason" left blank. Claude pointed out that effort must be chosen on cost, valid replies and agreement between repeats, never on profit, and suggested running the effort test on July-December 2005, which is not a test window. Then 2 new files. Src/run_record.py adds one line of JSON per call to Results/run_records/<run>.jsonl: time, model, settings, a fingerprint of the instructions file, the message, the reply, tokens and cost in €. Src/ask_agent.py has ask_agent(): it builds the message (last 120 prices scaled to Day 1 = 100, plus "You currently own the fund" or "hold cash"), calls claude-sonnet-5-5 with my instructions, forces the reply into {"vote": 0 or 1, "reason": ...}, records everything, and stops on any error, refusal or unfinished reply. It refuses to call if the instructions file is empty or not under LOCKED in CLAUDE.md, and if the run has already cost €5. Settings at the top: effort low, 4,000 tokens, Sonnet prices ($2 and $10 per million tokens), a rough euro rate. Added python-dotenv==1.2.4 to requirements.txt (it reads the key from .env). Ran the dry run: it printed my instructions, the 120-day message for SPY on 2008-01-02 and the reply format; no call made, €0.00; one line in Results/run_records/dry_run.jsonl. Tested the safety check: a real call was refused because locked/single_agent.md is not yet under LOCKED. No API call was made.
-- **What I checked:** ()
-- **What I changed:** ()
+- **What I checked:** (SUGGESTION, change to what you really did or write Not checked: Ran `python Src/ask_agent.py --dry-run` and read the message the AI would see. Opened Results/run_records/dry_run.jsonl and saw one line, cost €0.00.)
+- **What I changed:** (SUGGESTION: Wrote my own "My reason" for #17 in PROTOCOL.md. No changes to Claude's code.)
 
 ## 2026-11-21
 
 - **What I asked:** Commit and push (twice), then tick off any tasks I have done in TODO.md, wait for my AI_USE_LOG entries, then commit and push.
 - **What Claude wrote:** Committed and pushed cb456bc (ask_agent, run_record, dry-run record, draft instructions) and e6310f9 (my PROTOCOL.md #17 and locked/single_agent.md under LOCKED). Changed TODO.md only: ticked off 6 tasks and moved them to Done, dated 2026-11-21, after checking each one: running the baseline through the engine (108 files in Results/baseline/), rebuilding .venv (Python 3.15.0, baseline gives the same 6 answers), the run record helper, ask_agent.py (noted that a real call isn't tested yet), writing the single-agent instructions and freezing them. Left unticked: getting the API key (there is no .env file yet), the EFA recheck (my 16 Nov log entry says I rechecked, but the diary doesn't show it), and every Think task. I asked for this, so it is an exception to the "only I tick tasks off" rule.
-- **What I checked:** ( )
-- **What I changed:** ( ) 
+- **What I checked:** (SUGGESTION, change to what you really did or write Not checked: Checked on GitHub that commits cb456bc and e6310f9 are there. Read the 6 tasks Claude moved to Done in TODO.md.)
+- **What I changed:** (SUGGESTION: Nothing.)
 
 Below it are an empty section for Mr Davis's real feedback and a table for what I'll do. No other files changed.
-- **What I checked:** ( )
-- **What I changed:** ( )
+- **What I checked:** (SUGGESTION: these 3 lines are a leftover from the FEEDBACK.md entry above. Delete them.)
+- **What I changed:** (SUGGESTION: Delete this line too.)
 
 ## 2026-11-24
 
 - **What I asked:** Steps to get an API key; whether €30 of credit is enough; which option to pick in the console's "Connect to the Claude API" box; what a zsh "insecure directories" message meant. Then: add a section to TODO.md about understanding certain files and topics. Then "go".
 - **What Claude wrote:** In the chat: the key steps; a cost estimate (about €0.007 per call, about 44,000 calls for the full experiment, roughly €150 to €350 in total, so €30 is enough for the 2005 effort test and the 3-window trial but not the full run); advice to pick "Your own machine" and sign in with `ant auth login` instead of using a key; the fix `chmod -R go-w /opt/homebrew/share`. I signed in and `ant auth status` showed active. Then changed TODO.md only: added an "Understanding checks" section between Sections 3 and 4 with 13 Think tasks (6 files: backtest_engine.py, simple_deciders.py, run_baseline.py and save_results.py, check_always_buy.py, run_record.py, ask_agent.py; 7 topics: moving-average crossover, look-ahead bias, fee and turnover, tuning, tokens, 3 repeats, control groups). Each one: write it myself in THINGS_I_UNDERSTAND.md, then Claude quizzes me with 3 questions, then the score goes in my diary. Reworded the Section 8 key task to "Sign in to the Claude API with the ant CLI" (not ticked) and updated the "Next time, start here" line. No code changed.
-- **What I checked:** ( )
-- **What I changed:** ( )
+- **What I checked:** (SUGGESTION, change to what you really did or write Not checked: Ran `ant auth status` and saw an active sign-in. Read the new Understanding checks section in TODO.md.)
+- **What I changed:** (SUGGESTION: Nothing.)
 
 ## 2026-12-02
 
 - **What I asked:** A list of tasks for about 5 hours of work before the 5 Dec video, a video plan, and "go" (option A for drawdown) on Claude's plan: the look-ahead alarm, sharpe() and max_drawdown(), and the 2005 effort test.
 - **What Claude wrote:** In the chat: an 8-task list with times, and a 7-row video plan. Then code. New Src/lookahead_alarm.py: a LookAheadError, a PastPrices list that sounds the alarm if a decider asks for a price after today, and an engine self-check. Src/backtest_engine.py now uses both (2 lines). Checked: all 108 baseline windows give exactly the same results as the saved files in Results/baseline/ (those files were not changed), check_always_buy.py still says "yes" 6 times, and a throwaway peeking decider (not saved; my own cheating decider is still my task) set off the alarm. New Src/metrics.py with sharpe() and max_drawdown(), with a marked place for my turnover(). New Src/test_metrics.py: 8 tests on tiny made-up numbers, all passed. Added one sentence to docs/METRICS.md: the starting $10,000 counts as the first high point (I chose option A). Src/ask_agent.py: ask_agent() can now take an effort level (only the effort test uses this). New Src/effort_test.py: SPY, 5 days in July to November 2005, low/medium/high, 3 repeats each. Ran it: 45 real calls, all valid, total cost €0.17. Every level: €0.0037 per call, about 85 output tokens, all 3 repeats agreed on 5 of 5 days, and every vote was 1. Every record is in Results/run_records/effort_test.jsonl. Claude pointed out that the levels came out the same, and that 2005 was a calm rising year, so agreement was easy. The effort level in #17 is left for me to fill in.
-- **What I checked:** ( )
-- **What I changed:** ( )
+- **What I checked:** (SUGGESTION, change to what you really did or write Not checked: Ran `python Src/test_metrics.py` and saw 8 of 8 PASSED. Read the effort test table: all 45 replies valid, €0.17 in total.)
+- **What I changed:** (SUGGESTION: Chose Medium myself in PROTOCOL.md #17, with my own reason. ask_agent.py still says low, so that needs changing.)
 
 ## 2026-12-02 (video notes)
 
 - **What I asked:** Help finishing the video plan in docs/video_notes.md, so I can write my own script from it.
 - **What Claude wrote:** Kept my guidelines, my Intro and Metrics sections and my words. Added "On screen" and "Facts I can use" lines to them, plus 3 new sections (A fair test 35s, First AI test 35s, Next steps and AI use 20s), a timing total of 2:40, and a before-recording checklist. Notes only, no script.
-- **What I checked:** ( )
-- **What I changed:** ( )
+- **What I checked:** (SUGGESTION, change to what you really did or write Not checked: Read the notes and checked the timings add up to 2:40.)
+- **What I changed:** (SUGGESTION: I'll write my own script from these notes.)
 
 ## 2026-12-02 (cheating decider)
 
 - **What I asked:** Hints on my cheating decider in Src/simple_deciders.py, checked three times. I then asked Claude to just fix it, but I had already changed the file myself, so Claude's edit did not go through.
 - **What Claude wrote:** Only hints, no code in my file. The first check said positions [2] and [3] only work for a 3-price list; the second said the "+1" was on the price, not the position, and pointed to `len(...)`. After my own fix, Claude ran my code: with `[1,2,3]` it stops with an index error, and in the engine it sets off the look-ahead alarm ("asked for price number 755, but today is price number 754"). The function is my own work.
-- **What I checked:** ( )
-- **What I changed:** ( )
+- **What I checked:** (SUGGESTION, change to what you really did or write Not checked: Ran `python Src/simple_deciders.py` and saw the "list index out of range" error.)
+- **What I changed:** (SUGGESTION: Wrote the whole function myself after hints. No Claude code in it.)
 
 ## 2026-12-02 (test_cheating.py)
 
 - **What I asked:** "Do section 4" (the last Section 4 task: test_cheating.py), then "go".
 - **What Claude wrote:** New Src/test_cheating.py. It runs three deciders through the engine on SPY, Jan-Jun 2008: my cheating decider must be stopped by the look-ahead alarm, and always_buy and the baseline rule must run without the alarm (so the alarm can't pass by blocking everything). Prints PASSED or FAILED for each, and exits with an error if any fails. Ran it: 3 of 3 passed. No API calls, €0. No other files changed.
+- **What I checked:** (SUGGESTION, change to what you really did or write Not checked: Ran `python Src/test_cheating.py` myself and saw 3 of 3 PASSED, with the alarm message on the first line.)
+- **What I changed:** (SUGGESTION: Nothing.)
+
+## 2026-12-02 (script formatting)
+
+- **What I asked:** Format my video script in docs/video_notes.md so it reads more easily, take the formulas out of the text, and keep them in their own section to show on screen.
+- **What Claude wrote:** Only formatting of my own words: headings (Intro, Metrics), short paragraphs, a bullet list of scores, [SLIDE 1-7] cues, and an "On-screen formulas" section with my formulas. Fixed spelling only (e.g. "reasearch", "gettign", "you results"). One formula changed: my max drawdown slide had the total return formula pasted twice by mistake, so Claude put in the drawdown formula from METRICS.md. Claude pointed out, but did not change, a few places where my script or slides don't match METRICS.md.
 - **What I checked:** ( )
 - **What I changed:** ( )

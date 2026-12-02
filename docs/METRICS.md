@@ -56,8 +56,15 @@ The first buy (from cash at the start) counts as a switch.
 
 ## Recency bias
 
-(Roan writes this in Section 5. In words first, then as a formula.)
+THis is basically how often the the decision just keeps on repeating itself, compared wit the last 60 days maybe. 
+Formula: 
+recency = copy rate (last 5 days) − copy rate (last 60 days)
 
 ## Herding bias
+Looks at how often the AIs just agree with earlier votes and their teams.
 
-(Roan writes this in Section 5. In words first, then as a formula.)
+Formula:
+agreement rate = (number of times a member agreed with the earlier votes) / (number of member votes checked)
+p        = share of all team votes that are 1
+chance   = p × p + (1 − p) × (1 − p)
+herding  = agreement rate − chance
