@@ -332,3 +332,31 @@ Below it are an empty section for Mr Davis's real feedback and a table for what 
 - **What Claude wrote:** In the chat: the key steps; a cost estimate (about €0.007 per call, about 44,000 calls for the full experiment, roughly €150 to €350 in total, so €30 is enough for the 2005 effort test and the 3-window trial but not the full run); advice to pick "Your own machine" and sign in with `ant auth login` instead of using a key; the fix `chmod -R go-w /opt/homebrew/share`. I signed in and `ant auth status` showed active. Then changed TODO.md only: added an "Understanding checks" section between Sections 3 and 4 with 13 Think tasks (6 files: backtest_engine.py, simple_deciders.py, run_baseline.py and save_results.py, check_always_buy.py, run_record.py, ask_agent.py; 7 topics: moving-average crossover, look-ahead bias, fee and turnover, tuning, tokens, 3 repeats, control groups). Each one: write it myself in THINGS_I_UNDERSTAND.md, then Claude quizzes me with 3 questions, then the score goes in my diary. Reworded the Section 8 key task to "Sign in to the Claude API with the ant CLI" (not ticked) and updated the "Next time, start here" line. No code changed.
 - **What I checked:** ( )
 - **What I changed:** ( )
+
+## 2026-12-02
+
+- **What I asked:** A list of tasks for about 5 hours of work before the 5 Dec video, a video plan, and "go" (option A for drawdown) on Claude's plan: the look-ahead alarm, sharpe() and max_drawdown(), and the 2005 effort test.
+- **What Claude wrote:** In the chat: an 8-task list with times, and a 7-row video plan. Then code. New Src/lookahead_alarm.py: a LookAheadError, a PastPrices list that sounds the alarm if a decider asks for a price after today, and an engine self-check. Src/backtest_engine.py now uses both (2 lines). Checked: all 108 baseline windows give exactly the same results as the saved files in Results/baseline/ (those files were not changed), check_always_buy.py still says "yes" 6 times, and a throwaway peeking decider (not saved; my own cheating decider is still my task) set off the alarm. New Src/metrics.py with sharpe() and max_drawdown(), with a marked place for my turnover(). New Src/test_metrics.py: 8 tests on tiny made-up numbers, all passed. Added one sentence to docs/METRICS.md: the starting $10,000 counts as the first high point (I chose option A). Src/ask_agent.py: ask_agent() can now take an effort level (only the effort test uses this). New Src/effort_test.py: SPY, 5 days in July to November 2005, low/medium/high, 3 repeats each. Ran it: 45 real calls, all valid, total cost €0.17. Every level: €0.0037 per call, about 85 output tokens, all 3 repeats agreed on 5 of 5 days, and every vote was 1. Every record is in Results/run_records/effort_test.jsonl. Claude pointed out that the levels came out the same, and that 2005 was a calm rising year, so agreement was easy. The effort level in #17 is left for me to fill in.
+- **What I checked:** ( )
+- **What I changed:** ( )
+
+## 2026-12-02 (video notes)
+
+- **What I asked:** Help finishing the video plan in docs/video_notes.md, so I can write my own script from it.
+- **What Claude wrote:** Kept my guidelines, my Intro and Metrics sections and my words. Added "On screen" and "Facts I can use" lines to them, plus 3 new sections (A fair test 35s, First AI test 35s, Next steps and AI use 20s), a timing total of 2:40, and a before-recording checklist. Notes only, no script.
+- **What I checked:** ( )
+- **What I changed:** ( )
+
+## 2026-12-02 (cheating decider)
+
+- **What I asked:** Hints on my cheating decider in Src/simple_deciders.py, checked three times. I then asked Claude to just fix it, but I had already changed the file myself, so Claude's edit did not go through.
+- **What Claude wrote:** Only hints, no code in my file. The first check said positions [2] and [3] only work for a 3-price list; the second said the "+1" was on the price, not the position, and pointed to `len(...)`. After my own fix, Claude ran my code: with `[1,2,3]` it stops with an index error, and in the engine it sets off the look-ahead alarm ("asked for price number 755, but today is price number 754"). The function is my own work.
+- **What I checked:** ( )
+- **What I changed:** ( )
+
+## 2026-12-02 (test_cheating.py)
+
+- **What I asked:** "Do section 4" (the last Section 4 task: test_cheating.py), then "go".
+- **What Claude wrote:** New Src/test_cheating.py. It runs three deciders through the engine on SPY, Jan-Jun 2008: my cheating decider must be stopped by the look-ahead alarm, and always_buy and the baseline rule must run without the alarm (so the alarm can't pass by blocking everything). Prints PASSED or FAILED for each, and exits with an error if any fails. Ran it: 3 of 3 passed. No API calls, €0. No other files changed.
+- **What I checked:** ( )
+- **What I changed:** ( )

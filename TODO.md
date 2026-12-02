@@ -296,7 +296,7 @@ How each one works:
 
 The backtest engine replays the past day by day, and lets a decider pretend to trade.
 
-- [ ] Think: Explain in 2 sentences why we earn the NEXT day's change, not today's
+- [x] Think: Explain in 2 sentences why we earn the NEXT day's change, not today's
   - Hint: if you decide using today's closing price, could you really have bought at that price?
 
 - [ ] Claude: Add the "look-ahead alarm"

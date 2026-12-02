@@ -44,6 +44,8 @@ The biggest drop in value from a high point, before a new high point is reached.
     drawdown_t = (peak_t - value_t) / peak_t
     max drawdown = the largest drawdown_t in the window
 
+The starting $10,000 counts as the first high point. So a strategy that only ever falls below $10,000 still has a drawdown.
+
 It is a number from 0 to 1. 0.25 means the strategy lost 25% from its best point at some stage.
 
 ## Turnover

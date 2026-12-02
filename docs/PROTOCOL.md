@@ -128,10 +128,10 @@ Five deciders. Each one decides, again and again, whether to own a fund or hold 
 - Test days: 5 decision days in July to December 2005. 2005 is not a test window, so this test never touches a reported result.
 - Each effort level (low, medium, high) is run 3 times on the same 5 days.
 - I choose using only: cost per call, whether every reply is valid, and how often the 3 repeats agree. Never on which level makes the most money, because that would be tuning.
-- Chosen level: ______ (filled in after the test, before any real window is run)
+- Chosen level: Medium (filled in after the test, before any real window is run)
 
 **My reason:** 
-I chose claude-sonnet-5-5... (see #9). If the call fails or the AI refuses, the runs stops because I would need to fix any issues and a blank line is bad for the data. 
+I chose claude-sonnet-5-5 Effort level: Medium (see #9).  If the call fails or the AI refuses, the runs stops because I would need to fix any issues and a blank line is bad for the data. I chose medium as the cost per call call(€0.0037) was identical. I Still bellieve choosing low would really hinder the AIs ability to make a good decision, especially when it comes to a key moment. All of the effort levels gave the exact same answers so I dont think it would fully be worth spending extra on the High effort. The test was very easy though, 2005 was calm and rising.
 
 ---
 
@@ -153,5 +153,6 @@ I chose claude-sonnet-5-5... (see #9). If the call fails or the AI refuses, the 
 
 | Date | What changed | Why |
 |------|--------------|-----|
-| 16/11/26 | Fixed spelling errors & made #6 more clear and concise | To look more polished and precise when presented. |
-| 21/11/26 | Added #17 AI settings: no back-up model, stop on errors, 4,000 tokens, effort chosen from a 2005 test | Needed before any AI is run. Fixed now, before seeing any AI results. |
+| 16/11/2026 | Fixed spelling errors & made #6 more clear and concise | To look more polished and precise when presented. |
+| 21/11/2026 | Added #17 AI settings: no back-up model, stop on errors, 4,000 tokens, effort chosen from a 2005 test | Needed before any AI is run. Fixed now, before seeing any AI results. |
+ 02/12/2026 | I filled in the effort level decision in #17 and the reason why I picked that. | It neede to be filled in after the test but before the real run. |

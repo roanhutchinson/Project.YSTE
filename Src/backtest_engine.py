@@ -4,6 +4,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from lookahead_alarm import PastPrices, check_no_future
+
 FEE = 0.001           # 0.1% of the money, paid every time the position switches
 DECIDE_EVERY = 5      # trading days between decisions (about once a week)
 START_VALUE = 10_000  # dollars at the start of every window
@@ -34,7 +36,8 @@ def run_backtest(data, decider, start, end):
 
     for day_number, i in enumerate(window_rows):
         if day_number % DECIDE_EVERY == 0:
-            past_prices = all_prices[: i + 1]  # every price up to and including today
+            past_prices = PastPrices(all_prices[: i + 1])  # every price up to and including today
+            check_no_future(past_prices, all_prices, i)    # the alarm stops the run if this is ever wrong
             position = decider(past_prices)
 
         switch = 1 if position != previous else 0

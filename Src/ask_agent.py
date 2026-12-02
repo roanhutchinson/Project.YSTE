@@ -68,14 +68,15 @@ def cost_eur(input_tokens, output_tokens):
     return usd * EUR_PER_USD
 
 
-def ask_agent(instructions_path, past_prices, position, run_name, dry_run=False):
-    """Send one decision to the AI. Return (vote, reason). Every call is written to the run record."""
+def ask_agent(instructions_path, past_prices, position, run_name, dry_run=False, effort=EFFORT):
+    """Send one decision to the AI. Return (vote, reason). Every call is written to the run record.
+    `effort` is only changed by the 2005 effort test; every real run uses EFFORT at the top of this file."""
     instructions = Path(instructions_path).read_text().strip()
     message = price_message(past_prices, position)
     entry = {
         "dry_run": dry_run,
         "model": MODEL,
-        "effort": EFFORT,
+        "effort": effort,
         "max_tokens": MAX_TOKENS,
         "instructions_file": str(Path(instructions_path).resolve().relative_to(PROJECT)),
         "instructions_fingerprint": fingerprint(instructions_path),
@@ -105,7 +106,7 @@ def ask_agent(instructions_path, past_prices, position, run_name, dry_run=False)
             max_tokens=MAX_TOKENS,
             system=instructions + "\n\n" + REPLY_RULES,
             messages=[{"role": "user", "content": message}],
-            output_config={"effort": EFFORT, "format": {"type": "json_schema", "schema": REPLY_SCHEMA}},
+            output_config={"effort": effort, "format": {"type": "json_schema", "schema": REPLY_SCHEMA}},
         )
     except anthropic.APIError as e:  # the SDK has already retried twice for busy or network errors
         add_record(run_name, {**entry, "error": f"{type(e).__name__}: {e}"})
