@@ -72,7 +72,7 @@ Before recording:
 
 ## Script
 
-Hello, my name is Roan Hutchinson, and this is a brief explanation of my project, Agents vs Analysis, for the Stripe Young Scientist & Technology Exhibition 2027.
+Hello, my name is Roan Hutchinson, and this is a brief explanation of my project, Agents vs Analysts, for the Stripe Young Scientist & Technology Exhibition 2027.
 My research question for this project was: Do Multi-Agent AI Systems Reduce Behavioural Bias in Automated Investment Decisions?
 To simplify that language down, I am asking if a team of AI agents working together can reduce bias seen in humans, such as herding and recency bias, when making decisions on investment and funds.
 I chose this project because I have an interest in AI in the field of trading and investment.
@@ -82,32 +82,32 @@ That might sound complicated, but it's really not.
 The Sharpe Ratio equals excess return, which is your portfolio's return minus the risk-free rate, all over volatility, the standard deviation of those returns.
 Standard deviation is just how much your results swing up and down on average.
 I will also show the total return [SLIDE 2], max drawdown [SLIDE 3], turnover rate [SLIDE 4], the fee cost [SLIDE 5], herding [SLIDE 6], and recency bias [SLIDE 7].
-All of these formulae were written down before any actual money was spent on runs.
-I chose these so I can see any flaws clearly with my own bias getting in the way.
-NOW I WILL EXPLAIN HOW I MAKE SURE MY TEST IS FAIR.
-BEFORE I RAN ANY AI, I WROTE DOWN ALL THE RULES OF MY EXPERIMENT IN A FILE CALLED PROTOCOL. [show GitHub commit history]
-YOU CAN SEE ON GITHUB THAT I SAVED IT ON THE 16TH OF NOVEMBER, BEFORE ANY RESULTS EXISTED.
-THIS MEANS I CAN'T CHANGE THE RULES LATER TO MAKE MY RESULTS LOOK BETTER.
-MY BACKTEST ENGINE REPLAYS THE PAST DAY BY DAY, AND EVERY TEST STARTS WITH 10,000 DOLLARS. [run backtest_engine.py]
-ON EACH DAY, A DECIDER CAN ONLY SEE PRICES UP TO THAT DAY, NEVER THE FUTURE.
-TO PROVE THAT, I WROTE A DECIDER THAT CHEATS ON PURPOSE BY PEEKING AT TOMORROW'S PRICE. [run test_cheating.py]
-MY LOOK-AHEAD ALARM CAUGHT IT AND STOPPED THE PROGRAM.
-I ALSO KEEP THE 2024 DATA HIDDEN UNTIL THE VERY END, SO I CAN'T TUNE ANYTHING TO FIT IT.
-NEXT IS MY FIRST REAL AI TEST.
-THE AI IS SHOWN 120 DAYS OF PRICES, SCALED SO THAT THE FIRST DAY IS 100.
-IT SEES NO DATES, NO FUND NAME AND NO NEWS, SO IT CAN'T JUST REMEMBER WHAT HAPPENED IN HISTORY.
-IT HAS TO REPLY WITH A VOTE, 1 TO OWN THE FUND OR 0 TO HOLD CASH, AND A ONE-SENTENCE REASON.
-I RAN 45 TEST CALLS ON 2005, WHICH IS NOT ONE OF MY TEST YEARS, TO CHOOSE HOW HARD THE AI SHOULD THINK. [run effort_test.py]
-EVERY REPLY WAS VALID, AND THE WHOLE TEST COST 17 CENT.
-ALL THREE EFFORT LEVELS COST THE SAME AND GAVE THE SAME ANSWERS, SO I CHOSE MEDIUM, TO AVOID LIMITING THE AI'S THINKING.
-2005 WAS A CALM, RISING YEAR, SO THE AI VOTED TO OWN THE FUND EVERY TIME.
-HERE IS ONE OF THE REASONS IT GAVE. [show one reason and read it out]
-FINALLY, WHAT COMES NEXT.
-I WILL BUILD A TEAM OF FOUR AI AGENTS: AN ANALYST, A RISK MANAGER, A CONTRARIAN AND A PORTFOLIO MANAGER.
-THEN I WILL RUN EVERY DECIDER ON ALL 108 TEST WINDOWS, AND USE STATISTICS TO CHECK IF ANY DIFFERENCE IS REAL OR JUST LUCK.
-IF THE AI DOESN'T BEAT THE SIMPLE RULE, THAT IS STILL A REAL RESULT, AND I WILL REPORT IT HONESTLY.
-I USE CLAUDE TO HELP WRITE CODE, AND EVERY PIECE IS RECORDED IN MY AI USE LOG, ALONG WITH WHAT I CHECKED. [show AI_USE_LOG.md]
-THANKS FOR WATCHING.
+All of these formulae were written down before any test windows were run.
+I chose these so I can see any flaws clearly without my own bias getting in the way.
+Now I'm going to explain how I make sure my test is fair.
+Before I ran any of the AI, I had written down every bit of rules of my experiment in a file called PROTOCOL.md. [show GitHub commit history]
+You can see here on github that I saved it on the 16th of November before any of the results existed.
+This means I can’t change the rules later to make my results look better.
+My backtest engine replays the past day by day, and every test starts with 10,000 dollars. [run backtest_engine.py]
+On each day, a decider can only see prices up to that day, never the future.
+To prove that, I wrote a decider that cheats on purpose by peeking at tomorrow's price. [run test_cheating.py]
+My look-ahead alarm caught it and stopped the program.
+I also keep the 2024 data hidden until the very end, so I can't tune anything to fit it.
+Next is my first real AI test.
+The AI is shown 120 days of prices, scaled so that the first day is 100.
+It sees no dates, no fund name and no news, so it can't just remember what happened in history.
+It has to reply with a vote, 1 to own the fund or 0 to hold cash, and a one-sentence reason.
+I ran 45 test calls on 2005, which is not one of my test years, to choose how hard the AI should think. [run effort_test.py]
+Every reply was valid, and the whole test cost 17 cent.
+All three effort levels cost the same and gave the same answers, so I chose medium, to avoid limiting the AI's thinking.
+2005 was a calm, rising year, so the AI voted to own the fund every time.
+Here is one of the reasons it gave. [show one reason and read it out]
+Finally, what comes next.
+I will build a team of four AI agents: an analyst, a risk manager, a contrarian and a portfolio manager.
+Then I will run every decider on all 108 test windows, and use statistics to check if any difference is real or just luck.
+If the AI doesn't beat the simple rule, that is still a real result, and I will report it honestly.
+I use Claude to help write code, and every piece is recorded in my AI use log, along with what I checked. [show AI_USE_LOG.md]
+Thanks for watching.
 
 ---
 

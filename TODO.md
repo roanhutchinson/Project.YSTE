@@ -213,6 +213,12 @@ Come back here whenever a task uses one of these.
 - [x] You: Recheck 3 EFA prices against Yahoo's EFA page (the first check used the QQQ table)
   - 2005-06-15 (28.17), 2012-06-11 (31.03), 2024-06-14 (72.98). Use the Adj Close column.
   - A few cents off is fine. Write what you found in your diary.
+- [x] You: Sign in to the Claude API with the ant CLI
+  - This lets your code talk to the AI. Using it costs money.
+  - In the console (console.anthropic.com), choose "Your own machine" and follow its steps.
+  - In the terminal, run `ant auth login` and approve it in the browser.
+  - Check: run `ant auth status`. It should show a line marked (active).
+  - No .env file and no key to copy. If you ever do use a key, never paste it to Claude or anyone else.
 
 ---
 
@@ -369,13 +375,6 @@ The backtest engine replays the past day by day, and lets a decider pretend to t
 ---
 
 ## Section 8: The AI agents
-
-- [ ] You: Sign in to the Claude API with the ant CLI
-  - This lets your code talk to the AI. Using it costs money.
-  - In the console (console.anthropic.com), choose "Your own machine" and follow its steps.
-  - In the terminal, run `ant auth login` and approve it in the browser.
-  - Check: run `ant auth status`. It should show a line marked (active).
-  - No .env file and no key to copy. If you ever do use a key, never paste it to Claude or anyone else.
 
 - [ ] You: Record and upload the progress video by 5 Dec
   - Do this by 5 December, even if you haven't reached this task yet. Show whatever is working.
