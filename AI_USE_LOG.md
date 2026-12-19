@@ -447,3 +447,10 @@
 - **What Claude wrote:** New "Tonight (Wed 16 Dec, 30 minutes)" section at the top of TODO.md: commit and push, fill in the 2 blanks in locked/multi_agent.md, decide the portfolio manager's last line, freeze the file, write `turnover()` (with hints and 3 paper examples, not the code), commit and push. Updated the "Next time, start here" line. Nothing ticked.
 - **What I checked:** (fill in)
 - **What I changed:** (fill in)
+
+## 2026-12-19 (poster rules, budget, saving my work)
+
+- **What I asked:** Do I design the poster or do YSTE print it? Can I run the experiment with about €82? Make a plan for tonight, and sort out the changes so I don't have to approve things.
+- **What Claude wrote:** Read the YSTE handbook (pages 47-49): I make and print the poster myself; the back panel is 1,189 x 841 mm (A0, landscape); no logos. Worked out the cost with 1 repeat: about €62.50 for the full run plus about €3.60 for the team test. Committed and pushed all my work since 5 Dec (commit 13f11eb). Set Claude Code to stop asking me to approve file edits (.claude/settings.local.json, only on this laptop). No code written.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
