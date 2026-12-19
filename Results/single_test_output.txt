@@ -1,0 +1,122 @@
+Repeat 1, 2008-07-01: final value $9,933.85, days in the fund 20 of 128, switches 2
+Repeat 1, 2013-01-01: final value $10,940.54, days in the fund 120 of 124, switches 2
+Repeat 1, 2020-01-01: final value $9,182.40, days in the fund 90 of 125, switches 7
+Repeat 2, 2008-07-01: final value $9,933.85, days in the fund 20 of 128, switches 2
+Repeat 2, 2013-01-01: final value $10,940.54, days in the fund 120 of 124, switches 2
+Repeat 2, 2020-01-01: final value $9,182.40, days in the fund 90 of 125, switches 7
+Traceback (most recent call last):
+  File "/Users/roanhutchinson/Project YSTE/Project.YSTE/.venv/lib/python3.15/site-packages/httpx2/_transports/default.py", line 95, in map_httpcore_exceptions
+    yield
+  File "/Users/roanhutchinson/Project YSTE/Project.YSTE/.venv/lib/python3.15/site-packages/httpx2/_transports/default.py", line 242, in handle_request
+    resp = self._pool.handle_request(req)
+  File "/Users/roanhutchinson/Project YSTE/Project.YSTE/.venv/lib/python3.15/site-packages/httpcore2/_sync/connection_pool.py", line 243, in handle_request
+    raise exc from None
+  File "/Users/roanhutchinson/Project YSTE/Project.YSTE/.venv/lib/python3.15/site-packages/httpcore2/_sync/connection_pool.py", line 225, in handle_request
+    response = connection.handle_request(pool_request.request)
+  File "/Users/roanhutchinson/Project YSTE/Project.YSTE/.venv/lib/python3.15/site-packages/httpcore2/_sync/connection.py", line 96, in handle_request
+    raise exc
+  File "/Users/roanhutchinson/Project YSTE/Project.YSTE/.venv/lib/python3.15/site-packages/httpcore2/_sync/connection.py", line 76, in handle_request
+    stream = self._connect(request)
+  File "/Users/roanhutchinson/Project YSTE/Project.YSTE/.venv/lib/python3.15/site-packages/httpcore2/_sync/connection.py", line 119, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+  File "/Users/roanhutchinson/Project YSTE/Project.YSTE/.venv/lib/python3.15/site-packages/httpcore2/_backends/sync.py", line 204, in connect_tcp
+    with map_exceptions(exc_map):
+         ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/contextlib.py", line 224, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/roanhutchinson/Project YSTE/Project.YSTE/.venv/lib/python3.15/site-packages/httpcore2/_exceptions.py", line 16, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore2.ConnectError: [Errno 8] nodename nor servname provided, or not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/roanhutchinson/Project YSTE/Project.YSTE/.venv/lib/python3.15/site-packages/anthropic/_base_client.py", line 1452, in _attempt_request
+    response = self._client.send(
+        request,
+        stream=stream or self._should_stream_response_body(request=request),
+        **kwargs,
+    )
+  File "/Users/roanhutchinson/Project YSTE/Project.YSTE/.venv/lib/python3.15/site-packages/httpx2/_client.py", line 974, in send
+    response = self._send_handling_auth(
+        request,
+    ...<2 lines>...
+        history=[],
+    )
+  File "/Users/roanhutchinson/Project YSTE/Project.YSTE/.venv/lib/python3.15/site-packages/httpx2/_client.py", line 1002, in _send_handling_auth
+    response = self._send_handling_redirects(
+        request,
+        follow_redirects=follow_redirects,
+        history=history,
+    )
+  File "/Users/roanhutchinson/Project YSTE/Project.YSTE/.venv/lib/python3.15/site-packages/httpx2/_client.py", line 1037, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "/Users/roanhutchinson/Project YSTE/Project.YSTE/.venv/lib/python3.15/site-packages/httpx2/_client.py", line 1070, in _send_single_request
+    response = transport.handle_request(request)
+  File "/Users/roanhutchinson/Project YSTE/Project.YSTE/.venv/lib/python3.15/site-packages/httpx2/_transports/default.py", line 241, in handle_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/contextlib.py", line 224, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/roanhutchinson/Project YSTE/Project.YSTE/.venv/lib/python3.15/site-packages/httpx2/_transports/default.py", line 112, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx2.ConnectError: [Errno 8] nodename nor servname provided, or not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/roanhutchinson/Project YSTE/Project.YSTE/Src/ask_agent.py", line 104, in ask_agent
+    response = client.messages.create(
+        model=MODEL,
+    ...<3 lines>...
+        output_config={"effort": effort, "format": {"type": "json_schema", "schema": REPLY_SCHEMA}},
+    )
+  File "/Users/roanhutchinson/Project YSTE/Project.YSTE/.venv/lib/python3.15/site-packages/anthropic/_utils/_utils.py", line 294, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/roanhutchinson/Project YSTE/Project.YSTE/.venv/lib/python3.15/site-packages/anthropic/resources/messages/messages.py", line 1289, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/v1/messages",
+        ^^^^^^^^^^^^^^^
+    ...<30 lines>...
+        stream_cls=Stream[RawMessageStreamEvent],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/roanhutchinson/Project YSTE/Project.YSTE/.venv/lib/python3.15/site-packages/anthropic/_base_client.py", line 1692, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/roanhutchinson/Project YSTE/Project.YSTE/.venv/lib/python3.15/site-packages/anthropic/_base_client.py", line 1243, in request
+    return self._request(cast_to, options, stream=stream, stream_cls=stream_cls)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/roanhutchinson/Project YSTE/Project.YSTE/.venv/lib/python3.15/site-packages/anthropic/_base_client.py", line 1277, in _request
+    response, prepared = self._attempt_request(
+                         ~~~~~~~~~~~~~~~~~~~~~^
+        model_copy(input_options), stream=stream, retries_taken=retries_taken, call=call
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/roanhutchinson/Project YSTE/Project.YSTE/.venv/lib/python3.15/site-packages/anthropic/_base_client.py", line 1466, in _attempt_request
+    raise APIConnectionError(request=request) from err
+anthropic.APIConnectionError: Connection error.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/roanhutchinson/Project YSTE/Project.YSTE/Src/run_single_test.py", line 32, in <module>
+    result = run_backtest(data, make_single_agent(run_name, dry_run), start, end)
+  File "/Users/roanhutchinson/Project YSTE/Project.YSTE/Src/backtest_engine.py", line 41, in run_backtest
+    position = decider(past_prices)
+  File "/Users/roanhutchinson/Project YSTE/Project.YSTE/Src/single_agent.py", line 17, in decide
+    vote, reason = ask_agent(INSTRUCTIONS, past_prices, position, run_name, dry_run=dry_run)
+                   ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/roanhutchinson/Project YSTE/Project.YSTE/Src/ask_agent.py", line 113, in ask_agent
+    raise AgentError(f"The API call failed: {type(e).__name__}. See the run record.") from e
+ask_agent.AgentError: The API call failed: APIConnectionError. See the run record.
+Repeat 2, 2013-01-01: already done, skipped
+Repeat 2, 2020-01-01: already done, skipped
+Repeat 3, 2008-07-01: final value $9,933.85, days in the fund 20 of 128, switches 2
+Repeat 3, 2013-01-01: final value $10,940.54, days in the fund 120 of 124, switches 2
+Repeat 3, 2020-01-01: final value $9,182.40, days in the fund 90 of 125, switches 7

@@ -14,7 +14,7 @@ from run_record import add_record, fingerprint, total_cost_eur
 PROJECT = Path(__file__).resolve().parent.parent
 
 MODEL = "claude-sonnet-5-5"  # PROTOCOL.md #9. No back-up model is ever used (#17).
-EFFORT = "low"               # low, medium or high. Chosen from the 2005 test (#17).
+EFFORT = "medium"            # low, medium or high. Chosen from the 2005 test (#17): medium.
 MAX_TOKENS = 4000            # longest answer allowed (#17)
 DAYS_SHOWN = 120             # PROTOCOL.md #12
 SPEND_CAP_EUR = 5.00         # a run stops before a call if it has already cost this much
@@ -43,13 +43,33 @@ class AgentError(Exception):
     """Something went wrong. The run stops, and no vote is made up (PROTOCOL.md #17)."""
 
 
-def price_message(past_prices, position):
-    """The message the AI sees: the last 120 prices scaled so Day 1 = 100, then what it holds."""
+def price_message(past_prices, position, earlier=None):
+    """The message the AI sees: the last 120 prices scaled so Day 1 = 100, then what it holds.
+    Team only: `earlier` is a list of (role, vote, reason) from the team members before this one."""
     recent = past_prices[-DAYS_SHOWN:]
     lines = [f"Day {n}: {price / recent[0] * 100:.2f}" for n, price in enumerate(recent, start=1)]
     holding = "You currently own the fund." if position == 1 else "You currently hold cash."
     intro = f"Here are the last {len(recent)} trading days of a fund's price, scaled so that Day 1 = 100."
-    return intro + "\n" + "\n".join(lines) + "\n\n" + holding
+    message = intro + "\n" + "\n".join(lines) + "\n\n" + holding
+    if earlier:
+        said = [f"{role}: vote {vote}. {reason}" for role, vote, reason in earlier]
+        message += "\n\nWhat your teammates said before you:\n" + "\n".join(said)
+    return message
+
+
+def role_instructions(text, role):
+    """Team only: the part of the instructions file under the heading "## <role>", up to the next heading."""
+    section = []
+    inside = False
+    for line in text.splitlines():
+        if line.startswith("## "):
+            inside = line[3:].strip().lower() == role.lower()
+            continue
+        if inside:
+            section.append(line)
+    if not "".join(section).strip():
+        raise AgentError(f'No "## {role}" section (or it is empty) in the instructions file.')
+    return "\n".join(section).strip()
 
 
 def check_frozen(instructions_path):
@@ -68,12 +88,17 @@ def cost_eur(input_tokens, output_tokens):
     return usd * EUR_PER_USD
 
 
-def ask_agent(instructions_path, past_prices, position, run_name, dry_run=False, effort=EFFORT):
+def ask_agent(instructions_path, past_prices, position, run_name, dry_run=False, effort=EFFORT,
+              role=None, earlier=None):
     """Send one decision to the AI. Return (vote, reason). Every call is written to the run record.
-    `effort` is only changed by the 2005 effort test; every real run uses EFFORT at the top of this file."""
+    `effort` is only changed by the 2005 effort test; every real run uses EFFORT at the top of this file.
+    Team only: `role` picks that role's section of the instructions; `earlier` is the votes before it."""
     instructions = Path(instructions_path).read_text().strip()
-    message = price_message(past_prices, position)
+    if role and (instructions or not dry_run):  # a dry run with an empty file is allowed, for practice
+        instructions = role_instructions(instructions, role)
+    message = price_message(past_prices, position, earlier)
     entry = {
+        "role": role,
         "dry_run": dry_run,
         "model": MODEL,
         "effort": effort,
@@ -91,7 +116,7 @@ def ask_agent(instructions_path, past_prices, position, run_name, dry_run=False,
         entry.update(guess_input_tokens=guess_in, guess_output_tokens=guess_out,
                      guess_cost_eur=cost_eur(guess_in, guess_out))
         add_record(run_name, entry)
-        return None, "DRY RUN: no call made"
+        return position, "DRY RUN: no call made, so the vote just keeps the same position"
 
     check_frozen(instructions_path)
     spent = total_cost_eur(run_name)

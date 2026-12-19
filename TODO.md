@@ -1,6 +1,26 @@
 # YSTE To-Do List: Agents vs. Analysts
 
-**Next time, start here:** tick off the ant CLI sign-in in Section 8, and check that a monthly spending limit is set in the console. Then fill in the 21 Nov "What I checked" lines in AI_USE_LOG.md, then run the 2005 effort test (PROTOCOL.md #17).
+**Next time, start here:** do "Tonight" below. Then follow docs/WEEK_PLAN.md.
+
+## Tonight (Wed 16 Dec, 30 minutes)
+
+Do these in order. Each one unblocks Claude for tomorrow.
+
+- [ ] You (2 min): Commit and push. Nothing has been saved to GitHub since 5 Dec. See "Commit and push" below.
+- [ ] You (5 min): Fill in the 2 blanks in locked/multi_agent.md
+  - Line 7, the analyst's "Focus on: ___". What should the analyst look at in the prices?
+  - Line 11, the risk manager's "Your role: ___". What is their job on the team?
+- [ ] Think (3 min): Read your portfolio manager's last line: "you should not try to switch the vote already determined by the others". Keep it (the PM follows the majority, so herding is built in on purpose), or change it (the PM decides freely). Either is fine. Pick one on purpose.
+- [ ] You (3 min): Freeze the team file: add `locked/multi_agent.md` on a new line under LOCKED in CLAUDE.md. After this nobody changes it, not even you.
+- [ ] You (coding, 15 min): Write `turnover(positions)` in Src/metrics.py, where it says "turnover() goes here"
+  - It gets a list of positions, one per day, like [0, 1, 1, 0, 1]. It returns how many times the position switches.
+  - The window starts in cash (0), so a 1 on the first day counts as a switch (see METRICS.md).
+  - Check it on paper first: [0, 1, 1, 0, 1] has 3 switches, [1, 1, 1] has 1, [0, 0] has 0.
+  - Hint: keep a "previous" value that starts at 0, and go through the list one by one.
+  - Test it: `python Src/metrics.py` won't print anything, so ask Claude to add your 3 examples to test_metrics.py.
+- [ ] You (2 min): Commit and push again.
+
+If you have time left over, start `team_decide()` in Src/multi_agent.py (the hints are inside).
 
 ## How to use this list
 
@@ -305,24 +325,24 @@ The backtest engine replays the past day by day, and lets a decider pretend to t
 - [x] Think: Explain in 2 sentences why we earn the NEXT day's change, not today's
   - Hint: if you decide using today's closing price, could you really have bought at that price?
 
-- [ ] Claude: Add the "look-ahead alarm"
+- [x] Claude: Add the "look-ahead alarm"
   - If a decider is ever shown prices from the future, the program stops and shows a clear error.
 
-- [ ] You (coding): Write a "cheating" decider that peeks at tomorrow's price
+- [x] You (coding): Write a "cheating" decider that peeks at tomorrow's price
   - Claude gives you hints only.
 
-- [ ] Claude: Write test_cheating.py
+- [x] Claude: Write test_cheating.py
   - It proves that the alarm catches your cheating decider.
 
 
 
 ## Section 5: Scores (metrics)
 
-- [ ] You: Write your recency bias formula in docs/METRICS.md
+- [x] You: Write your recency bias formula in docs/METRICS.md
   - Recency bias: how much the AI just copies what happened in the last few days.
   - Write what you mean in words first, then turn it into a formula. Claude can suggest ideas, but you choose.
 
-- [ ] You: Write your herding bias formula in docs/METRICS.md
+- [x] You: Write your herding bias formula in docs/METRICS.md
   - Herding bias: how much the AIs just copy each other or follow the crowd.
   - Same steps as above.
 
@@ -331,9 +351,9 @@ The backtest engine replays the past day by day, and lets a decider pretend to t
   - At each price, work out the drop: (highest so far minus this price) divided by highest so far.
   - The biggest drop is the max drawdown.
 
-- [ ] Claude: Explain the plan for metrics.py. You type "go" if you agree.
+- [x] Claude: Explain the plan for metrics.py. You type "go" if you agree.
 
-- [ ] Claude: Write `sharpe()` and `max_drawdown()`
+- [x] Claude: Write `sharpe()` and `max_drawdown()`
 
 - [ ] You (coding): Write `turnover()` yourself
   - It counts how many times the decision switches between 0 and 1.
@@ -376,7 +396,7 @@ The backtest engine replays the past day by day, and lets a decider pretend to t
 
 ## Section 8: The AI agents
 
-- [ ] You: Record and upload the progress video by 5 Dec
+- [x] You: Record and upload the progress video by 5 Dec
   - Do this by 5 December, even if you haven't reached this task yet. Show whatever is working.
   - docs/ROADMAP.md lists what the video can show.
 

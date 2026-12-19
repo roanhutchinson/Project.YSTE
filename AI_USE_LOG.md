@@ -370,3 +370,80 @@
 - **What Claude wrote:** New docs/video_formulas.md: 7 slides (Sharpe, total return, max drawdown, turnover, daily return with the 0.1% fee, herding, recency) in LaTeX, copied from docs/METRICS.md, with how to view them in VS Code (Cmd+Shift+V) and paste them into Keynote (Insert → Equation). Claude pointed out that slides 1, 2, 4 and 5 now match METRICS.md instead of my older slide versions.
 - **What I checked:** (All the formulas were there from my original plan. Than I checked.)
 - **What I changed:** (Some of the language in the formulas.)
+
+## 2026-12-10 (TODO ticks)
+
+- **What I asked:** For Claude to tick off tasks that were already done (normally only I tick tasks, but I asked Claude to this time).
+- **What Claude wrote:** Ticked 8 tasks in TODO.md: look-ahead alarm, cheating decider, test_cheating.py, recency formula, herding formula, metrics.py plan, sharpe() and max_drawdown(), progress video. Claude checked them first: test_cheating.py 3/3 passed, test_metrics.py 8/8 passed, both formulas are in docs/METRICS.md. It left "max drawdown on paper" and "test every score" unticked, because it could not check them.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-12-10 (random decider, recency and herding)
+
+- **What I asked:** Build the random decider (Section 7), and write `recency()` and `herding()` to match my formulas in docs/METRICS.md (Section 5).
+- **What Claude wrote:** New Src/random_decider.py: the first decision of each window is a fair coin flip, then each later decision switches with the same chance as the baseline rule (measured from Results/baseline: 62 switches in 2,643 decisions, 2.35%). New Src/run_random.py: runs it on all 108 test windows with seed 42 and saves the results to Results/random_seed42/. Running it twice gave the same numbers. In Src/metrics.py: `copy_rate()`, `recency()` and `herding()`. In Src/test_metrics.py: 6 new tests worked out by hand (14 of 14 pass). Claude found 4 gaps in my METRICS.md wording and asked me. I chose: "copying" means a 1 after a price rise or a 0 after a fall; a flat price is skipped; "agreed" means matching the majority of the earlier votes, with ties skipped; the risk manager, contrarian and portfolio manager are checked.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-12-10 (next-session line)
+
+- **What I asked:** One quick task.
+- **What Claude wrote:** Replaced the out-of-date "Next time, start here" line at the top of TODO.md with the next steps from today. No code, nothing ticked.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-12-11 (effort setting fix)
+
+- **What I asked:** (part of "go" for the 5-task sprint)
+- **What Claude wrote:** Found that Src/ask_agent.py still said `EFFORT = "low"`, but PROTOCOL.md #17 says I chose medium. Changed it to medium before any test window was run with the AI. The effort test itself is not affected (it sets the level for each call).
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-12-11 (single agent on 3 test windows)
+
+- **What I asked:** Write single_agent.py and run it on 3 test windows (TODO Section 8).
+- **What Claude wrote:** New Src/single_agent.py (the single agent as a decider; it remembers what it holds). New Src/run_single_test.py (SPY, Jul-Dec 2008, Jan-Jun 2013, Jan-Jun 2020, 3 repeats each; saved windows are skipped if it is run again). The run stopped once when the internet dropped (1 failed call, recorded); restarting it finished the rest. 248 good calls, medium effort, €0.90 in total, €0.0036 per call. Results in Results/single_r1, single_r2, single_r3. All 3 repeats made exactly the same decisions in every window.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-12-11 (cost of the full run)
+
+- **What I asked:** Work out how much the full run will cost before starting it (TODO Section 8).
+- **What Claude wrote:** New Src/estimate_cost.py. Uses the real cost per call from the test run, counts the decisions in all 114 windows (including the 2024 ones), and assumes a team call costs 10% more and 10% spare for restarts. Result: single agent €34.73 + team €152.79 = about €188 for the full run, plus €1.06 already spent. With 1 repeat instead of 3 it would be about €63.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-12-11 (statistics)
+
+- **What I asked:** Write the Wilcoxon test and the bootstrap confidence range (TODO Section 9), but don't run them on real results yet.
+- **What Claude wrote:** New Src/stats.py: `wilcoxon_test()` (uses scipy) and `bootstrap_range()` (95% range for the average difference, 10,000 rounds, seed 42). New Src/test_stats.py: 5 tests with answers worked out by hand (5 of 5 pass). Added scipy==1.18.1 to requirements.txt and installed it.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-12-11 (baseline vs buy and hold)
+
+- **What I asked:** Write compare_results.py (TODO Section 6).
+- **What Claude wrote:** New Src/compare_results.py: runs the baseline rule and buy-and-hold on SPY from Jan 2008 to Dec 2009, prints final value, total return, Sharpe, max drawdown and switches, and saves Results/2008_baseline_vs_hold.png. Claude ran it once to check it works, then deleted the chart and did not show me the numbers, so I can do the "Guess" task first.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-12-11 (team set-up)
+
+- **What I asked:** Shape up multi_agent.py.
+- **What Claude wrote:** New Src/multi_agent.py: the role order from PROTOCOL.md #14, `make_team()`, and an empty `team_decide()` with 4 hints for me to write the inside. A practice run (`python Src/multi_agent.py`, dry run, €0) shows how many times the AI was asked and what the portfolio manager sees. Changed Src/ask_agent.py so the team can use it: `role=` picks that role's "## " section of locked/multi_agent.md, and `earlier=` adds the earlier votes and reasons to the message. The single agent's message is exactly the same as before (checked). A dry run now returns the current position as the vote instead of nothing. Claude tested the plumbing with its own fill-in in a temporary copy, then deleted it. Claude did not write or change my locked/multi_agent.md.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-12-16 (safety fix, week plan, team file format, settings)
+
+- **What I asked:** Fix anything wrong, bring the project up to speed, make a plan to finish this week, and stop asking me to approve terminal commands.
+- **What Claude wrote:** (1) Found that .gitignore had been emptied, so the next commit could have uploaded an API key file. Restored it and added `.venv-old/`. Checked that no .env file was ever committed. (2) New docs/WEEK_PLAN.md: day-by-day plan for 16-20 Dec. (3) Format-only fix to locked/multi_agent.md, as I chose: added `## ` before the 4 role names and deleted the template hints in brackets. None of my words were changed; the 2 blanks are left for me. (4) Turned off approval prompts for terminal commands in .claude/settings.local.json (only on this laptop, not uploaded). (5) Measured the speed of AI calls (about 2 seconds each): the full run would take about 24 hours one call at a time, so the full-run script needs to run several windows at once. My choices: I write turnover() and team_decide() myself; repeats decided after the team test; spending cap €230 for the full run.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-12-16 (tonight's to-do section)
+
+- **What I asked:** A section in TODO.md for me to do tonight, 30 minutes.
+- **What Claude wrote:** New "Tonight (Wed 16 Dec, 30 minutes)" section at the top of TODO.md: commit and push, fill in the 2 blanks in locked/multi_agent.md, decide the portfolio manager's last line, freeze the file, write `turnover()` (with hints and 3 paper examples, not the code), commit and push. Updated the "Next time, start here" line. Nothing ticked.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
