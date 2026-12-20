@@ -479,6 +479,6 @@
 ## 2026-12-20 (turnover and team_decide checks)
 
 - **What I asked:** Check my `turnover()`, then help me write `team_decide()` because I didn't know how even with the hints.
-- **What Claude wrote:** No code. For turnover(), Claude ran my code and gave hints for 2 bugs (looping over `previous`, then over `turnover`); I fixed both, and it now gives 3, 1 and 0 for my paper examples. For team_decide(), Claude gave me the shape of the code with 5 blanks and explained each line; I filled in the blanks. Claude checked it with the free practice run (all 4 roles asked in order) and a free dry run of the team test, and checked that locked/multi_agent.md counts as frozen. Claude pointed out that my portfolio manager's "experience on all your past decisions" can't work, because each AI call starts fresh; I kept it.
+- **What Claude wrote:** No code. For turnover(), Claude ran my code and gave hints for 2 bugs (looping over `previous`, then over `turnover`); I fixed both, and it now gives 3, 1 and 0 for my paper examples. For team_decide(), Claude gave me the shape of the code with 5 blanks and explained each line; I filled in the blanks. Claude checked it with the free practice run (all 4 roles asked in order) and a free dry run of the team test, and checked that locked/multi_agent.md counts as frozen. Claude pointed out that my portfolio manager's "experience on all your past decisions" can't work, because each AI call starts fresh.
 - **What I checked:** (fill in)
 - **What I changed:** (fill in)
