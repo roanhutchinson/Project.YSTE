@@ -454,3 +454,10 @@
 - **What Claude wrote:** Read the YSTE handbook (pages 47-49): I make and print the poster myself; the back panel is 1,189 x 841 mm (A0, landscape); no logos. Worked out the cost with 1 repeat: about €62.50 for the full run plus about €3.60 for the team test. Committed and pushed all my work since 5 Dec (commit 13f11eb). Set Claude Code to stop asking me to approve file edits (.claude/settings.local.json, only on this laptop). No code written.
 - **What I checked:** (fill in)
 - **What I changed:** (fill in)
+
+## 2026-12-20 (diary notes and the plan to finish)
+
+- **What I asked:** Read everything, give me a full plan to finish the project in about 4.5 hours, help with the diary from my history, and commit and push.
+- **What Claude wrote:** New docs/DIARY_NOTES.md: the facts of what happened on each date (from git and this log), so I can write my diary entries in my own words. Claude did not write the diary entries. Read the handbook's report book and diary guidance (pages 45-46) for the plan. No code written.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
