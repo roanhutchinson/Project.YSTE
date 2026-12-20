@@ -104,9 +104,9 @@ Five deciders. Each one decides, again and again, whether to own a fund or hold 
 
 ### 15. How many times each AI run is repeated
 
-**Choice:** 3 times.
+**Choice:** 2 times.
 
-**My reason:** Looks at it over a few tests to ensure it wasn't a fluke.
+**My reason:** Looks at it over a two tests to ensure it wasn't a fluke.
 
 ### 16. Budget
 
@@ -156,3 +156,4 @@ I chose claude-sonnet-5-5 Effort level: Medium (see #9).  If the call fails or t
 | 16/11/2026 | Fixed spelling errors & made #6 more clear and concise | To look more polished and precise when presented. |
 | 21/11/2026 | Added #17 AI settings: no back-up model, stop on errors, 4,000 tokens, effort chosen from a 2005 test | Needed before any AI is run. Fixed now, before seeing any AI results. |
 | 02/12/2026 | I filled in the effort level decision in #17 and the reason why I picked that. | It neede to be filled in after the test but before the real run. |
+| 20/12/2026 | I changed the test repeats to 1 | I dont have the budget to run evrything right now. I migth change it back on wednesday as thats when i get paid but i want to finish the project now. |
