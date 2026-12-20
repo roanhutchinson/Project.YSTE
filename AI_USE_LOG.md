@@ -489,3 +489,10 @@
 - **What Claude wrote:** Ran `python Src/run_full.py --test`: the team on the 3 SPY test windows, 1 repeat. 304 calls, 0 errors, €1.26 (about $1.45). A team call costs €0.00416, about 15% more than a single-agent call (Claude had guessed 10%). New cost for the rest of the full run (2006-2023): about $62.29, plus about $3.56 for the 2024 windows at the end. First look: the portfolio manager voted with the majority of the other 3 every time; the contrarian disagreed with the analyst 62% of the time. Results in Results/team_r1/ (votes in Results/team_r1/votes/).
 - **What I checked:** (fill in)
 - **What I changed:** (fill in)
+
+## 2026-12-20 (full run, scores and statistics)
+
+- **What I asked:** Start the full run (then the scores and statistics, as in the plan).
+- **What Claude wrote:** Committed my PROTOCOL change (1 repeat) before starting. Ran `python Src/run_full.py`: the single agent and the team on all 108 windows (2006-2023), repeat 1. Two team calls hit the 4,000-token answer limit (contrarian, SPY Jan 2006; EFA Jan 2018); every other call used at most 182 tokens. Each time the run stopped as PROTOCOL #17 says, and Claude restarted it, which redid only that window from the start; both worked the second time. No vote was made up. 13,770 calls in total, €56.33 (about $64.75) including the team test. Then ran score_all.py, run_stats.py and make_charts.py: Results/scores.csv, Results/stats.csv, Results/sharpe_by_decider.png. The 2024 windows have not been run (about $3.56 needed; less than that is left).
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
