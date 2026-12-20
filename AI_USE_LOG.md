@@ -482,3 +482,10 @@
 - **What Claude wrote:** No code. For turnover(), Claude ran my code and gave hints for 2 bugs (looping over `previous`, then over `turnover`); I fixed both, and it now gives 3, 1 and 0 for my paper examples. For team_decide(), Claude gave me the shape of the code with 5 blanks and explained each line; I filled in the blanks. Claude checked it with the free practice run (all 4 roles asked in order) and a free dry run of the team test, and checked that locked/multi_agent.md counts as frozen. Claude pointed out that my portfolio manager's "experience on all your past decisions" can't work, because each AI call starts fresh.
 - **What I checked:** (fill in)
 - **What I changed:** (fill in)
+
+## 2026-12-20 (team test)
+
+- **What I asked:** Run the team test.
+- **What Claude wrote:** Ran `python Src/run_full.py --test`: the team on the 3 SPY test windows, 1 repeat. 304 calls, 0 errors, €1.26 (about $1.45). A team call costs €0.00416, about 15% more than a single-agent call (Claude had guessed 10%). New cost for the rest of the full run (2006-2023): about $62.29, plus about $3.56 for the 2024 windows at the end. First look: the portfolio manager voted with the majority of the other 3 every time; the contrarian disagreed with the analyst 62% of the time. Results in Results/team_r1/ (votes in Results/team_r1/votes/).
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
