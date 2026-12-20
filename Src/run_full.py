@@ -20,7 +20,7 @@ from single_agent import make_single_agent
 
 RUN_NAME = "full_run"
 SPEND_CAP_EUR = 57.00  # about $65.50, so the run stops before the $67.93 Console balance runs out
-WORKERS = 8            # windows running at the same time
+WORKERS = 16           # windows running at the same time
 TEST_WINDOWS = [("SPY", "2008-07-01", "2008-12-31"), ("SPY", "2013-01-01", "2013-06-30"),
                 ("SPY", "2020-01-01", "2020-06-30")]
 FINAL_WINDOWS = [(t, s, e) for t in TICKERS for s, e in [("2024-01-01", "2024-06-30"), ("2024-07-01", "2024-12-31")]]
@@ -61,7 +61,7 @@ def main():
     parser.add_argument("--final", action="store_true", help="the 2024 windows (only at the very end)")
     parser.add_argument("--dry-run", action="store_true", help="no AI calls, costs nothing")
     parser.add_argument("--repeat", type=int, default=1)
-    parser.add_argument("--per-minute", type=int, default=40, help="calls per minute (the Console's rate limit)")
+    parser.add_argument("--per-minute", type=int, default=600, help="calls per minute (the Console limit is 10,000)")
     args = parser.parse_args()
 
     ask_agent.SPEND_CAP_EUR = SPEND_CAP_EUR

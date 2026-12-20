@@ -468,3 +468,10 @@
 - **What Claude wrote:** New Src/run_full.py: runs the single agent and the team on all 108 windows, 8 windows at a time, at most 40 calls a minute (changeable), with a spending cap of €57 (about $65.50). It saves each team member's vote for the herding score, skips windows already saved (so it can be restarted), and only runs the 2024 windows with --final. New Src/score_all.py: every score for every decider on every window, to Results/scores.csv. New Src/run_stats.py: the 3 main comparisons (and 6 extra ones) on the Sharpe ratio, with the Wilcoxon test and the bootstrap range, to Results/stats.csv. New Src/make_charts.py: average Sharpe ratio of each decider with its 95% range. Changed Src/run_record.py and Src/ask_agent.py so several windows can run at once safely (a lock, one shared connection, waiting and retrying when the API is busy, and a pace limit). Added one line to Src/multi_agent.py, above my code section, that keeps the team's votes. Fixed the missing "|" in the 02/12 row of the PROTOCOL.md change table. Checked with a free dry run of all 216 window-runs (13,755 pretend calls), using a stand-in for my team_decide() kept outside the project; restarting skipped all 216; all tests still pass (14, 5, 3).
 - **What I checked:** (fill in)
 - **What I changed:** (fill in)
+
+## 2026-12-20 (rate limit)
+
+- **What I asked:** I couldn't find the requests-per-minute limit in the Console.
+- **What Claude wrote:** Sent one tiny message to the API ("Say hi", 17 tokens, a tiny fraction of a cent; not part of the experiment) to read the rate limits from the reply: 10,000 requests a minute and 5,000,000 input tokens a minute. Changed Src/run_full.py to run 16 windows at a time and at most 600 calls a minute, so the full run should take about 30 minutes instead of about 6 hours.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
