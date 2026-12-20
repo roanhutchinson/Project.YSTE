@@ -4,6 +4,8 @@
 
 import json
 import sys
+import threading
+import time
 from pathlib import Path
 
 import anthropic
@@ -17,7 +19,9 @@ MODEL = "claude-sonnet-5-5"  # PROTOCOL.md #9. No back-up model is ever used (#1
 EFFORT = "medium"            # low, medium or high. Chosen from the 2005 test (#17): medium.
 MAX_TOKENS = 4000            # longest answer allowed (#17)
 DAYS_SHOWN = 120             # PROTOCOL.md #12
-SPEND_CAP_EUR = 5.00         # a run stops before a call if it has already cost this much
+SPEND_CAP_EUR = 5.00         # a run stops before a call if it has already cost this much (run_full.py raises it)
+CALLS_PER_MINUTE = None      # set by run_full.py to stay under the Console's rate limit (None = no limit)
+RETRIES = 8                  # waits and tries again when the API is busy or the rate limit is hit
 
 USD_PER_MILLION_IN = 2.00    # claude-sonnet-5-5 price per million input tokens
 USD_PER_MILLION_OUT = 10.00  # ... and per million output tokens (thinking counts as output)
@@ -83,6 +87,34 @@ def check_frozen(instructions_path):
         raise AgentError(f"{path.relative_to(PROJECT)} is not under LOCKED in CLAUDE.md. Freeze it first.")
 
 
+_client = None
+_client_lock = threading.Lock()
+_pace_lock = threading.Lock()
+_next_call = 0.0
+
+
+def get_client():
+    """One connection to the API, shared by every window that is running."""
+    global _client
+    with _client_lock:
+        if _client is None:
+            load_dotenv(PROJECT / ".env")  # puts ANTHROPIC_API_KEY into the environment. The key is never saved.
+            _client = anthropic.Anthropic(max_retries=RETRIES)
+        return _client
+
+
+def wait_for_turn():
+    """Space the calls out so there are never more than CALLS_PER_MINUTE in a minute."""
+    global _next_call
+    if not CALLS_PER_MINUTE:
+        return
+    with _pace_lock:
+        now = time.monotonic()
+        start = max(now, _next_call)
+        _next_call = start + 60 / CALLS_PER_MINUTE
+    time.sleep(start - now)
+
+
 def cost_eur(input_tokens, output_tokens):
     usd = input_tokens / 1e6 * USD_PER_MILLION_IN + output_tokens / 1e6 * USD_PER_MILLION_OUT
     return usd * EUR_PER_USD
@@ -123,17 +155,16 @@ def ask_agent(instructions_path, past_prices, position, run_name, dry_run=False,
     if spent >= SPEND_CAP_EUR:
         raise AgentError(f"Spending cap reached: this run has cost €{spent:.2f} (cap €{SPEND_CAP_EUR:.2f}).")
 
-    load_dotenv(PROJECT / ".env")  # puts ANTHROPIC_API_KEY into the environment. The key is never saved.
-    client = anthropic.Anthropic()
+    wait_for_turn()
     try:
-        response = client.messages.create(
+        response = get_client().messages.create(
             model=MODEL,
             max_tokens=MAX_TOKENS,
             system=instructions + "\n\n" + REPLY_RULES,
             messages=[{"role": "user", "content": message}],
             output_config={"effort": effort, "format": {"type": "json_schema", "schema": REPLY_SCHEMA}},
         )
-    except anthropic.APIError as e:  # the SDK has already retried twice for busy or network errors
+    except anthropic.APIError as e:  # the SDK has already retried RETRIES times for busy or network errors
         add_record(run_name, {**entry, "error": f"{type(e).__name__}: {e}"})
         raise AgentError(f"The API call failed: {type(e).__name__}. See the run record.") from e
 

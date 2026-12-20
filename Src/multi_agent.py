@@ -13,12 +13,15 @@ ROLES = ["Analyst", "Risk manager", "Contrarian", "Portfolio manager"]  # the or
 
 
 def make_team(run_name, dry_run=False):
-    """Make a fresh team decider for one window. Every window starts in cash."""
+    """Make a fresh team decider for one window. Every window starts in cash.
+    team_decide.votes_log keeps every decision's (role, vote, reason) list, for the herding score."""
     position = 0
+    votes_log = []
 
     def team_decide(past_prices):
         nonlocal position
         earlier = []  # the (role, vote, reason) of every team member who has already voted
+        votes_log.append(earlier)  # (Claude) keeps this decision's votes for the herding score
 
         # ---- YOUR CODE STARTS HERE ----
         # Hint 1: go through ROLES one at a time, in order (a for loop).
@@ -31,6 +34,7 @@ def make_team(run_name, dry_run=False):
 
         # ---- YOUR CODE ENDS HERE ----
 
+    team_decide.votes_log = votes_log
     return team_decide
 
 
