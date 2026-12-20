@@ -22,17 +22,12 @@ def make_team(run_name, dry_run=False):
         nonlocal position
         earlier = []  # the (role, vote, reason) of every team member who has already voted
         votes_log.append(earlier)  # (Claude) keeps this decision's votes for the herding score
-
-        # ---- YOUR CODE STARTS HERE ----
-        # Hint 1: go through ROLES one at a time, in order (a for loop).
-        # Hint 2: ask each one with ask_agent(). Look at single_agent.py: it needs the same things,
-        #         plus role=... (which role is speaking) and earlier=... (what the others said).
-        # Hint 3: ask_agent() gives back two things: vote, reason. Add (role, vote, reason) to `earlier`,
-        #         so the next role can see it.
-        # Hint 4: after the loop, the last vote is the portfolio manager's. That's the team's decision.
-        #         Save it in `position` (so next week the team knows what it holds), then return it.
-
-        # ---- YOUR CODE ENDS HERE ----
+        for role in ROLES:
+            vote, reason = ask_agent(INSTRUCTIONS, past_prices, position, run_name, dry_run=dry_run, role=role, earlier=earlier)
+            earlier.append((role, vote, reason))
+        position = vote
+        return vote
+    
 
     team_decide.votes_log = votes_log
     return team_decide

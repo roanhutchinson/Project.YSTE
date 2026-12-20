@@ -30,7 +30,15 @@ def max_drawdown(values, start_value=START_VALUE):
     return biggest
 
 
-# turnover() goes here: Roan writes this.
+def turnover(positions):
+    count = 0
+    previous = 0 
+    for p in positions:
+        if p!= previous:
+            count +=1
+        previous = p
+
+    return count
 
 
 def copy_rate(votes, changes):
