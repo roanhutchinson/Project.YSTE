@@ -496,3 +496,17 @@
 - **What Claude wrote:** Committed my PROTOCOL change (1 repeat) before starting. Ran `python Src/run_full.py`: the single agent and the team on all 108 windows (2006-2023), repeat 1. Two team calls hit the 4,000-token answer limit (contrarian, SPY Jan 2006; EFA Jan 2018); every other call used at most 182 tokens. Each time the run stopped as PROTOCOL #17 says, and Claude restarted it, which redid only that window from the start; both worked the second time. No vote was made up. 13,770 calls in total, €56.33 (about $64.75) including the team test. Then ran score_all.py, run_stats.py and make_charts.py: Results/scores.csv, Results/stats.csv, Results/sharpe_by_decider.png. The 2024 windows have not been run (about $3.56 needed; less than that is left).
 - **What I checked:** (fill in)
 - **What I changed:** (fill in)
+
+## 2026-12-21 (a file for each score)
+
+- **What I asked:** Make files for the different results, like the biases (recency and herding) and the other scores.
+- **What Claude wrote:** Src/score_tables.py and Src/score_charts.py. They read Results/scores.csv and save one table (.csv) and one chart (.png) per score in Results/by_score/: total return, Sharpe, max drawdown, turnover, recency and herding. Each table has each decider's average, its 95% bootstrap range, and the average for SPY, QQQ and EFA. Herding only exists for the team, so its chart shows the team on each fund. No new statistics tests (PROTOCOL #7: Sharpe decides who did best). No AI calls, €0.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-12-21 (diary notes brought up to date)
+
+- **What I asked:** First, to write diary entries that look like I made them at the time. Claude said no, because the diary has to be my own record, and offered a fact timeline from my commits instead. I said go.
+- **What Claude wrote:** docs/DIARY_NOTES.md already had the timeline up to 19 Dec, so Claude added the facts for 20 and 21 Dec there instead of making a second file. Nothing was written in my `diary` file.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
