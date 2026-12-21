@@ -510,3 +510,24 @@
 - **What Claude wrote:** docs/DIARY_NOTES.md already had the timeline up to 19 Dec, so Claude added the facts for 20 and 21 Dec there instead of making a second file. Nothing was written in my `diary` file.
 - **What I checked:** (fill in)
 - **What I changed:** (fill in)
+
+## 2026-12-21 (a guide for my write-up)
+
+- **What I asked:** Make a guide about my project that I can paste into a Claude chat while I start my write-up.
+- **What Claude wrote:** docs/WRITEUP_GUIDE.md. It tells the other chat to coach me and not write the report for me (handbook p.28 and rule 1.4.3). It has a summary of my method, my results (copied from Results/stats.csv and Results/by_score/), the handbook's report book, poster and deadline rules (p.43-49), questions for my Discussion (not answers), gaps to fix before 6 Jan, and judge questions. It does not write any of the report. No code, no AI calls, €0.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-12-21 (2024 hold-out windows: cost and first try)
+
+- **What I asked:** How much would the 2024 hold-out windows cost? Then: run them (I have $3.18 in the Console).
+- **What Claude wrote:** Worked out the cost from the real full run: about €3.10 (single about €0.55, team about €2.60). Changed 4 files: run_full.py (`--final` records as "final_run" with its own €2.55 cap, a bit under my balance, and a new `--workers` option so a stop wastes less), run_baseline.py and run_random.py (new `--final` option for 2024), random_decider.py (ignores 2024 baseline files, so the coin's switch chance stays 0.0235). Free dry run: 12 windows, all 2024. Ran the baseline and random decider on 2024 (free). The real AI run stopped at the first call because my API sign-in had expired: €0 spent, no AI window run.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-12-21 (more in the write-up guide, commit and push)
+
+- **What I asked:** Add more to the write-up guide so a new Claude chat has everything, then commit and push.
+- **What Claude wrote:** Added to docs/WRITEUP_GUIDE.md: exactly what the AI is sent (my locked instructions word for word, the message and the reply shape), a table of what each code file does, a timeline, problems and how they were solved, and which files to look at. Updated the 2024 hold-out status. Deleted the 2 folders made by the free dry run. Committed and pushed. No AI calls, €0.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)

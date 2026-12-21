@@ -1,5 +1,8 @@
 # Run the baseline rule on every test window (SPY, QQQ, EFA, 2006 to 2023) and save each one.
 # python Src/run_baseline.py
+# python Src/run_baseline.py --final   the 2024 windows, ONCE, at the very end (PROTOCOL.md #3)
+
+import sys
 
 from backtest_engine import load_prices, run_backtest
 from baseline_agent import decide
@@ -19,9 +22,15 @@ def test_windows():
     return windows
 
 
+def final_windows():
+    """The 2 kept-back 2024 windows (PROTOCOL.md decision 3)."""
+    return [("2024-01-01", "2024-06-30"), ("2024-07-01", "2024-12-31")]
+
+
 if __name__ == "__main__":
-    windows = test_windows()
-    if any(start.startswith("2024") for start, _ in windows):
+    final = "--final" in sys.argv
+    windows = final_windows() if final else test_windows()
+    if not final and any(start.startswith("2024") for start, _ in windows):
         raise SystemExit("STOP: the 2024 windows are kept back. They only run at the very end.")
 
     print(f"{'Fund':<6}{'Windows':>8}{'Average final value':>22}{'Files saved to':>18}")

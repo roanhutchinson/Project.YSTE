@@ -1,0 +1,6 @@
+12 windows to do, 2 at a time, at most 600 calls a minute, spending cap €2.55
+  FAILED single SPY 2024-01-01: user_oauth refresh failed (HTTP 400): {'error': 'invalid_grant', 'error_description': 'Refresh token expired'} [request_id=req_011CiFVC176qx7hFfV59Wnuk]
+  FAILED single SPY 2024-07-01: user_oauth refresh failed (HTTP 400): {'error': 'invalid_grant', 'error_description': 'Refresh token expired'} [request_id=req_011CiFVC1pGRECfHr9VtnZnL]
+
+Finished: 0 done now, 0 already done, 10 not started, 2 failed. Total spent in 'final_run': €0.00 (about $0.00).
+Something stopped the run. Fix it (or top up), then run the same command again: it carries on.

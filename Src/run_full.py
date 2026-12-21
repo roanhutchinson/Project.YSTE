@@ -20,7 +20,9 @@ from single_agent import make_single_agent
 
 RUN_NAME = "full_run"
 SPEND_CAP_EUR = 57.00  # about $65.50, so the run stops before the $67.93 Console balance runs out
-WORKERS = 16           # windows running at the same time
+FINAL_RUN_NAME = "final_run"  # the 2024 windows are recorded separately
+FINAL_SPEND_CAP_EUR = 2.55     # a bit under the $3.18 Console balance on 21 Dec. Raise to 5.00 after topping up.
+WORKERS = 16          # windows running at the same time
 TEST_WINDOWS = [("SPY", "2008-07-01", "2008-12-31"), ("SPY", "2013-01-01", "2013-06-30"),
                 ("SPY", "2020-01-01", "2020-06-30")]
 FINAL_WINDOWS = [(t, s, e) for t in TICKERS for s, e in [("2024-01-01", "2024-06-30"), ("2024-07-01", "2024-12-31")]]
@@ -62,11 +64,13 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="no AI calls, costs nothing")
     parser.add_argument("--repeat", type=int, default=1)
     parser.add_argument("--per-minute", type=int, default=600, help="calls per minute (the Console limit is 10,000)")
+    parser.add_argument("--workers", type=int, default=WORKERS, help="windows at the same time (fewer = less wasted if the cap stops it)")
     args = parser.parse_args()
 
-    ask_agent.SPEND_CAP_EUR = SPEND_CAP_EUR
+    cap = FINAL_SPEND_CAP_EUR if args.final else SPEND_CAP_EUR
+    ask_agent.SPEND_CAP_EUR = cap
     ask_agent.CALLS_PER_MINUTE = None if args.dry_run else args.per_minute
-    run_name = RUN_NAME + ("_dry" if args.dry_run else "")
+    run_name = (FINAL_RUN_NAME if args.final else RUN_NAME) + ("_dry" if args.dry_run else "")
     suffix = f"_r{args.repeat}" + ("_dry" if args.dry_run else "")
 
     if args.test:
@@ -76,11 +80,11 @@ def main():
         jobs = [(arm, t, s, e) for arm in ("single", "team") for t, s, e in windows]
 
     data = {t: load_prices(t) for t in TICKERS}
-    print(f"{len(jobs)} windows to do, {WORKERS} at a time, at most {args.per_minute} calls a minute, "
-          f"spending cap €{SPEND_CAP_EUR:.2f}" + ("   DRY RUN" if args.dry_run else ""), flush=True)
+    print(f"{len(jobs)} windows to do, {args.workers} at a time, at most {args.per_minute} calls a minute, "
+          f"spending cap €{cap:.2f}" + ("   DRY RUN" if args.dry_run else ""), flush=True)
 
     counts = {"done": 0, "skipped": 0, "not started": 0, "failed": 0}
-    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
         futures = {pool.submit(run_one, arm, arm + suffix, t, s, e, data[t], run_name, args.dry_run):
                    (arm, t, s) for arm, t, s, e in jobs}
         for future in futures:

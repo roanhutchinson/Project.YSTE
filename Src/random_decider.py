@@ -15,6 +15,8 @@ def baseline_switch_chance():
     decisions = 0
     switches = 0
     for path in sorted(BASELINE_DIR.glob("baseline_*.csv")):
+        if "_2024-" in path.name:  # the kept-back 2024 windows must not change the coin
+            continue
         table = pd.read_csv(path)
         decision_days = table.iloc[::DECIDE_EVERY]        # the rows where a decision was made
         decisions += len(decision_days) - 1               # skip the first decision
