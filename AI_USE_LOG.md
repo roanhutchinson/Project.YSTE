@@ -559,3 +559,10 @@
 - **What Claude wrote:** Reordered and reworded the report book draft (Word and PDF, kept in the Claude project, not in this repo): title page, abstract, introduction, literature review, results, discussion and conclusion now deal with bias first. It added one extra test that is not in PROTOCOL.md and was done after the results were known, marked "extra" in the report: team minus single agent on the recency score, over 108 windows (difference -0.002, 95% range -0.017 to +0.012, Wilcoxon p = 0.73). It also added a limitation: PROTOCOL.md set no test for the bias question. The 32 yellow boxes for my own words are still there. No project code changed, no AI runs, €0.
 - **What I checked:** (fill in)
 - **What I changed:** (fill in)
+
+## 2026-12-22 (pitch guide leads with the bias question)
+
+- **What I asked:** Lead with the bias question. I chose this on a card asking for the report's main question, and Claude made the pitch guide match.
+- **What Claude wrote:** A second version of "Judge pitch guide.pdf" (21 pages). The bias question comes first and "Can AI trading agents beat simple rules?" comes second. Claude rewrote both draft pitches, reordered the numbers and judge questions, and added a question about why my 3 main tests use the Sharpe ratio and not bias. It worked out one extra comparison that is not in PROTOCOL.md: the team's recency score against the single agent's (higher in 25 windows, lower in 24, the same in 59, Wilcoxon p = 0.73). My own answer to the main question is still a gap for me to fill. No project code written, no AI runs, €0.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
