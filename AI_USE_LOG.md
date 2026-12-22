@@ -538,3 +538,10 @@
 - **What Claude wrote:** "Judge pitch guide.pdf" (20 pages, kept in the Claude project, not in this repo). It has a draft 30-second and 3-minute pitch, my results in tables, simple explanations of the statistics, 30 likely questions with draft answers, and a list of weak spots. It leaves gaps for my own reasons and conclusions. Claude checked the results against Results/ and also worked out some extra numbers from my saved files, marked with a dagger in the guide (for example, the analyst got 48 questions twice and changed its vote once). It found one AI reply that mentions a "2020-style crash" in a window that included the 2020 crash. No project code written, no AI runs, €0.
 - **What I checked:** (fill in)
 - **What I changed:** (fill in)
+
+## 2026-12-22 (pitch guide leads with the bias question)
+
+- **What I asked:** Lead with the bias question. I chose this on a card asking for the report's main question, and Claude made the pitch guide match.
+- **What Claude wrote:** A second version of "Judge pitch guide.pdf" (21 pages). The bias question comes first and "Can AI trading agents beat simple rules?" comes second. Claude rewrote both draft pitches, reordered the numbers and judge questions, and added a question about why my 3 main tests use the Sharpe ratio and not bias. It worked out one extra comparison that is not in PROTOCOL.md: the team's recency score against the single agent's (higher in 25 windows, lower in 24, the same in 59, Wilcoxon p = 0.73). My own answer to the main question is still a gap for me to fill. No project code written, no AI runs, €0.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
