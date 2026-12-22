@@ -531,3 +531,38 @@
 - **What Claude wrote:** Added to docs/WRITEUP_GUIDE.md: exactly what the AI is sent (my locked instructions word for word, the message and the reply shape), a table of what each code file does, a timeline, problems and how they were solved, and which files to look at. Updated the 2024 hold-out status. Deleted the 2 folders made by the free dry run. Committed and pushed. No AI calls, €0.
 - **What I checked:** (fill in)
 - **What I changed:** (fill in)
+
+## 2026-12-22 (judge pitch guide)
+
+- **What I asked:** A text-only PDF guide on the pitch I should give to the judges.
+- **What Claude wrote:** "Judge pitch guide.pdf" (20 pages, kept in the Claude project, not in this repo). It has a draft 30-second and 3-minute pitch, my results in tables, simple explanations of the statistics, 30 likely questions with draft answers, and a list of weak spots. It leaves gaps for my own reasons and conclusions. Claude checked the results against Results/ and also worked out some extra numbers from my saved files, marked with a dagger in the guide (for example, the analyst got 48 questions twice and changed its vote once). It found one AI reply that mentions a "2020-style crash" in a window that included the 2020 crash. No project code written, no AI runs, €0.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-12-22 (detailed poster in Canva)
+
+- **What I asked:** Make a whole new Canva file with a really good, detailed poster: more information, bigger text, no mistakes.
+- **What Claude wrote:** A new A0 landscape poster in Canva (1189 × 841 mm, kept in Canva, not in this repo): the layout, the wording, 5 charts and 1 table. The "Why I chose it" text is a light tidy-up of my video script, and the quote in the Conclusion is from my script. Claude left 6 yellow "ROAN TO WRITE" boxes for my own words: 4 in Analysis, my key finding, and the 2024 scores. It used no brand names or logos (handbook rule 3.7). It recalculated the scores from my saved daily files and the statistics from Results/scores.csv, and they matched. It found that the full run log has 13,868 AI calls, not 13,770 as written in the entry of 21 Dec, so the poster says 13,868. No project code written, no AI runs, €0.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-12-22 (first draft of the report book)
+
+- **What I asked:** Write up the whole project really well as a book of about 50 pages, following the handbook, with the diary inside it. Read over everything and make no mistakes.
+- **What Claude wrote:** A first draft of the report book (50 pages, Word and PDF, kept in the Claude project, not in this repo): abstract, introduction, literature review, method, results, discussion, conclusion, references and 7 appendices, with 14 charts and 29 tables. Claude wrote the draft text. It left 32 numbered yellow boxes for my own words (explanations, conclusion, diary, thanks) and copied my 2 diary entries word for word. It did not write a hypothesis, because none was written down before the run. It ran the baseline, coin flip, scores and statistics again on another computer and got the same results. It found the papers and drafted the literature review from their abstracts only; I have not read them yet. It also worked out some extra numbers that are not in PROTOCOL.md, marked "extra" in the report: scores without fees, results in rising and falling windows, and the main tests on 36 half-year averages (single vs baseline becomes borderline, p = 0.048). No project code changed, no AI runs, €0. The 2024 AI windows are still not run.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-12-22 (report book: bias question first)
+
+- **What I asked:** I chose "Do multi-agent AI systems reduce behavioural bias in automated investment decisions?" as the main question of the report. "Can AI trading agents beat simple rules?" is now the second question.
+- **What Claude wrote:** Reordered and reworded the report book draft (Word and PDF, kept in the Claude project, not in this repo): title page, abstract, introduction, literature review, results, discussion and conclusion now deal with bias first. It added one extra test that is not in PROTOCOL.md and was done after the results were known, marked "extra" in the report: team minus single agent on the recency score, over 108 windows (difference -0.002, 95% range -0.017 to +0.012, Wilcoxon p = 0.73). It also added a limitation: PROTOCOL.md set no test for the bias question. The 32 yellow boxes for my own words are still there. No project code changed, no AI runs, €0.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-12-22 (pitch guide leads with the bias question)
+
+- **What I asked:** Lead with the bias question. I chose this on a card asking for the report's main question, and Claude made the pitch guide match.
+- **What Claude wrote:** A second version of "Judge pitch guide.pdf" (21 pages). The bias question comes first and "Can AI trading agents beat simple rules?" comes second. Claude rewrote both draft pitches, reordered the numbers and judge questions, and added a question about why my 3 main tests use the Sharpe ratio and not bias. It worked out one extra comparison that is not in PROTOCOL.md: the team's recency score against the single agent's (higher in 25 windows, lower in 24, the same in 59, Wilcoxon p = 0.73). My own answer to the main question is still a gap for me to fill. No project code written, no AI runs, €0.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
