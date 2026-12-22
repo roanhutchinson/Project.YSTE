@@ -531,3 +531,10 @@
 - **What Claude wrote:** Added to docs/WRITEUP_GUIDE.md: exactly what the AI is sent (my locked instructions word for word, the message and the reply shape), a table of what each code file does, a timeline, problems and how they were solved, and which files to look at. Updated the 2024 hold-out status. Deleted the 2 folders made by the free dry run. Committed and pushed. No AI calls, €0.
 - **What I checked:** (fill in)
 - **What I changed:** (fill in)
+
+## 2026-12-22 (detailed poster in Canva)
+
+- **What I asked:** Make a whole new Canva file with a really good, detailed poster: more information, bigger text, no mistakes.
+- **What Claude wrote:** A new A0 landscape poster in Canva (1189 × 841 mm, kept in Canva, not in this repo): the layout, the wording, 5 charts and 1 table. The "Why I chose it" text is a light tidy-up of my video script, and the quote in the Conclusion is from my script. Claude left 6 yellow "ROAN TO WRITE" boxes for my own words: 4 in Analysis, my key finding, and the 2024 scores. It used no brand names or logos (handbook rule 3.7). It recalculated the scores from my saved daily files and the statistics from Results/scores.csv, and they matched. It found that the full run log has 13,868 AI calls, not 13,770 as written in the entry of 21 Dec, so the poster says 13,868. No project code written, no AI runs, €0.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
