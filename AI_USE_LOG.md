@@ -536,6 +536,8 @@
 
 - **What I asked:** A text-only PDF guide on the pitch I should give to the judges.
 - **What Claude wrote:** "Judge pitch guide.pdf" (20 pages, kept in the Claude project, not in this repo). It has a draft 30-second and 3-minute pitch, my results in tables, simple explanations of the statistics, 30 likely questions with draft answers, and a list of weak spots. It leaves gaps for my own reasons and conclusions. Claude checked the results against Results/ and also worked out some extra numbers from my saved files, marked with a dagger in the guide (for example, the analyst got 48 questions twice and changed its vote once). It found one AI reply that mentions a "2020-style crash" in a window that included the 2020 crash. No project code written, no AI runs, €0.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
 
 ## 2026-12-22 (detailed poster in Canva)
 
