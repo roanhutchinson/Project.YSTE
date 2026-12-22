@@ -543,3 +543,10 @@
 - **What Claude wrote:** A new A0 landscape poster in Canva (1189 × 841 mm, kept in Canva, not in this repo): the layout, the wording, 5 charts and 1 table. The "Why I chose it" text is a light tidy-up of my video script, and the quote in the Conclusion is from my script. Claude left 6 yellow "ROAN TO WRITE" boxes for my own words: 4 in Analysis, my key finding, and the 2024 scores. It used no brand names or logos (handbook rule 3.7). It recalculated the scores from my saved daily files and the statistics from Results/scores.csv, and they matched. It found that the full run log has 13,868 AI calls, not 13,770 as written in the entry of 21 Dec, so the poster says 13,868. No project code written, no AI runs, €0.
 - **What I checked:** (fill in)
 - **What I changed:** (fill in)
+
+## 2026-12-22 (first draft of the report book)
+
+- **What I asked:** Write up the whole project really well as a book of about 50 pages, following the handbook, with the diary inside it. Read over everything and make no mistakes.
+- **What Claude wrote:** A first draft of the report book (50 pages, Word and PDF, kept in the Claude project, not in this repo): abstract, introduction, literature review, method, results, discussion, conclusion, references and 7 appendices, with 14 charts and 29 tables. Claude wrote the draft text. It left 32 numbered yellow boxes for my own words (explanations, conclusion, diary, thanks) and copied my 2 diary entries word for word. It did not write a hypothesis, because none was written down before the run. It ran the baseline, coin flip, scores and statistics again on another computer and got the same results. It found the papers and drafted the literature review from their abstracts only; I have not read them yet. It also worked out some extra numbers that are not in PROTOCOL.md, marked "extra" in the report: scores without fees, results in rising and falling windows, and the main tests on 36 half-year averages (single vs baseline becomes borderline, p = 0.048). No project code changed, no AI runs, €0. The 2024 AI windows are still not run.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
