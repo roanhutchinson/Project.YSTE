@@ -552,3 +552,10 @@
 - **What Claude wrote:** A first draft of the report book (50 pages, Word and PDF, kept in the Claude project, not in this repo): abstract, introduction, literature review, method, results, discussion, conclusion, references and 7 appendices, with 14 charts and 29 tables. Claude wrote the draft text. It left 32 numbered yellow boxes for my own words (explanations, conclusion, diary, thanks) and copied my 2 diary entries word for word. It did not write a hypothesis, because none was written down before the run. It ran the baseline, coin flip, scores and statistics again on another computer and got the same results. It found the papers and drafted the literature review from their abstracts only; I have not read them yet. It also worked out some extra numbers that are not in PROTOCOL.md, marked "extra" in the report: scores without fees, results in rising and falling windows, and the main tests on 36 half-year averages (single vs baseline becomes borderline, p = 0.048). No project code changed, no AI runs, €0. The 2024 AI windows are still not run.
 - **What I checked:** (fill in)
 - **What I changed:** (fill in)
+
+## 2026-12-22 (report book: bias question first)
+
+- **What I asked:** I chose "Do multi-agent AI systems reduce behavioural bias in automated investment decisions?" as the main question of the report. "Can AI trading agents beat simple rules?" is now the second question.
+- **What Claude wrote:** Reordered and reworded the report book draft (Word and PDF, kept in the Claude project, not in this repo): title page, abstract, introduction, literature review, results, discussion and conclusion now deal with bias first. It added one extra test that is not in PROTOCOL.md and was done after the results were known, marked "extra" in the report: team minus single agent on the recency score, over 108 windows (difference -0.002, 95% range -0.017 to +0.012, Wilcoxon p = 0.73). It also added a limitation: PROTOCOL.md set no test for the bias question. The 32 yellow boxes for my own words are still there. No project code changed, no AI runs, €0.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
