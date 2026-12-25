@@ -21,7 +21,7 @@ from single_agent import make_single_agent
 RUN_NAME = "full_run"
 SPEND_CAP_EUR = 57.00  # about $65.50, so the run stops before the $67.93 Console balance runs out
 FINAL_RUN_NAME = "final_run"  # the 2024 windows are recorded separately
-FINAL_SPEND_CAP_EUR = 2.55     # a bit under the $3.18 Console balance on 21 Dec. Raise to 5.00 after topping up.
+FINAL_SPEND_CAP_EUR = 5.00     # Console balance $13.18 on 25 Dec; the run needs about €3.10
 WORKERS = 16          # windows running at the same time
 TEST_WINDOWS = [("SPY", "2008-07-01", "2008-12-31"), ("SPY", "2013-01-01", "2013-06-30"),
                 ("SPY", "2020-01-01", "2020-06-30")]

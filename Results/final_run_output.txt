@@ -1,6 +1,15 @@
-12 windows to do, 2 at a time, at most 600 calls a minute, spending cap €2.55
-  FAILED single SPY 2024-01-01: user_oauth refresh failed (HTTP 400): {'error': 'invalid_grant', 'error_description': 'Refresh token expired'} [request_id=req_011CiFVC176qx7hFfV59Wnuk]
-  FAILED single SPY 2024-07-01: user_oauth refresh failed (HTTP 400): {'error': 'invalid_grant', 'error_description': 'Refresh token expired'} [request_id=req_011CiFVC1pGRECfHr9VtnZnL]
+12 windows to do, 6 at a time, at most 600 calls a minute, spending cap €5.00
+  single SPY  2024-01-01  $11,278   (spent so far €0.51)
+  single SPY  2024-07-01  $10,388   (spent so far €0.55)
+  single QQQ  2024-01-01  $11,515   (spent so far €0.55)
+  single QQQ  2024-07-01  $10,493   (spent so far €0.55)
+  single EFA  2024-01-01  $10,431   (spent so far €0.55)
+  single EFA  2024-07-01  $9,568   (spent so far €0.59)
+  team   SPY  2024-01-01  $11,278   (spent so far €2.88)
+  team   SPY  2024-07-01  $10,388   (spent so far €3.00)
+  team   QQQ  2024-01-01  $11,515   (spent so far €3.00)
+  team   QQQ  2024-07-01  $10,293   (spent so far €3.04)
+  team   EFA  2024-01-01  $10,431   (spent so far €3.04)
+  team   EFA  2024-07-01  $9,232   (spent so far €3.07)
 
-Finished: 0 done now, 0 already done, 10 not started, 2 failed. Total spent in 'final_run': €0.00 (about $0.00).
-Something stopped the run. Fix it (or top up), then run the same command again: it carries on.
+Finished: 12 done now, 0 already done, 0 not started, 0 failed. Total spent in 'final_run': €3.07 (about $3.53).

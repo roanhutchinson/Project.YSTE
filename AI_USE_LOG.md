@@ -531,3 +531,10 @@
 - **What Claude wrote:** Added to docs/WRITEUP_GUIDE.md: exactly what the AI is sent (my locked instructions word for word, the message and the reply shape), a table of what each code file does, a timeline, problems and how they were solved, and which files to look at. Updated the 2024 hold-out status. Deleted the 2 folders made by the free dry run. Committed and pushed. No AI calls, €0.
 - **What I checked:** (fill in)
 - **What I changed:** (fill in)
+
+## 2026-12-25 (2024 hold-out windows run)
+
+- **What I asked:** Run the 2024 tests (after I signed in again and topped up to $13.18).
+- **What Claude wrote:** Raised the 2024 spending cap in Src/run_full.py from €2.55 to €5.00. Ran the single agent and the team on the 6 windows in 2024 (SPY, QQQ, EFA, Jan-Jun and Jul-Dec), once, as PROTOCOL.md #3 says. 12 of 12 done, 0 failed, €3.07 (about $3.53). Output in Results/final_run_output.txt. Scored all 5 deciders on 2024 with `score_all.py --final` (Results/scores_2024.csv). No statistics tests: 6 windows are too few, and PROTOCOL.md doesn't plan any for 2024. Nothing was changed after seeing the results.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
