@@ -552,3 +552,10 @@
 - **What Claude wrote:** Added number scales and faint gridlines under the recency bias and Sharpe ratio charts, recoloured the left side and the matching chart colours, and made a new print PDF from Canva. No results and none of my wording were changed.
 - **What I checked:** (fill in)
 - **What I changed:** (fill in)
+
+## 2026-12-29 (school crest on poster)
+
+- **What I asked:** Put my school crest on the navy side of the poster in white with no background.
+- **What Claude wrote:** Redrew the crest I uploaded as a sharp white version with a clear background and placed it at the bottom of the navy side. Claude also pointed out that page 49 of the handbook says logos are not permitted on the poster or display.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
