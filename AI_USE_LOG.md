@@ -538,3 +538,10 @@
 - **What Claude wrote:** Raised the 2024 spending cap in Src/run_full.py from €2.55 to €5.00. Ran the single agent and the team on the 6 windows in 2024 (SPY, QQQ, EFA, Jan-Jun and Jul-Dec), once, as PROTOCOL.md #3 says. 12 of 12 done, 0 failed, €3.07 (about $3.53). Output in Results/final_run_output.txt. Scored all 5 deciders on 2024 with `score_all.py --final` (Results/scores_2024.csv). No statistics tests: 6 windows are too few, and PROTOCOL.md doesn't plan any for 2024. Nothing was changed after seeing the results.
 - **What I checked:** (fill in)
 - **What I changed:** (fill in)
+
+## 2026-12-29 (pitch practice game)
+
+- **What I asked:** Make an artifact that helps me learn the pitch in a fun way. I don't want to hide that I used AI.
+- **What Claude wrote:** A web page called "Pitch practice", outside this repo. It has one-minute question rounds, practice answers for judges (including questions about AI help), the pitch to read or listen to, and a trading game that uses my saved prices and results for 9 of the 108 windows. Claude reworded the pitch and practice answers from the pitch guide and my own typed answers. It offers starting points for 3 opinions, and I choose or rewrite them. Claude checked that the game's scoring gives the saved buy-and-hold scores for those 9 windows, and counted the contrarian's votes again (1,944 against both teammates; 1,918 overruled). No code, data or results in this repo were changed.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
