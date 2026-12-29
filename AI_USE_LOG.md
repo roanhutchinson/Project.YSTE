@@ -545,3 +545,10 @@
 - **What Claude wrote:** A new A0 landscape poster in Canva and as a print PDF. The old poster was not changed. Claude chose the layout, drew the charts from my saved results, and wrote most of the short text. My typed answers were used for why I chose it, what I expected, what I would do next and who should care, with spelling and wording tidied. Claude also counted something new from my saved team votes, after the full run: the contrarian voted against both earlier teammates 1,944 times, and the portfolio manager went against it in 1,918 of those and sided with it in 26. No AI calls to the tested model, €0.
 - **What I checked:** (fill in)
 - **What I changed:** (fill in)
+
+## 2026-12-29 (poster colours and chart scales)
+
+- **What I asked:** Add a scale on the x-axis of the two results charts, and change the orange and black left side to dark navy, white and black. Keep my own edits.
+- **What Claude wrote:** Added number scales and faint gridlines under the recency bias and Sharpe ratio charts, recoloured the left side and the matching chart colours, and made a new print PDF from Canva. No results and none of my wording were changed.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
