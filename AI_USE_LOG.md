@@ -587,3 +587,17 @@
 - **What Claude wrote:** A new Word file, "Agents vs Analysts report booklet.docx" (51 pages, kept in the Claude project, not in this repo). It put in the answers I typed on 27 December and dictated on 29 December and tidied the spelling and wording; the opinions are mine. I told Claude to make up the "one sentence to remember", so Claude wrote it from my results. Claude also wrote the first sentence of "What it means" in the abstract, how my project differs from the Apex Quant paper that gave me the idea (it read the paper's summary page, not the full paper), and a limitation saying the AI's reasons may not be what really caused its decisions. I didn't remember a time the AI helper was wrong, so it used the effort setting mistake from this log (11 December). 32 yellow boxes became 17, plus one on the title page. The formulas became pictures so that they show in Pages. A second version (v2) adds an extra count, made after the run and not in PROTOCOL.md: the contrarian voted against both earlier teammates 1,944 times, and the portfolio manager went against it 1,918 times and sided with it 26 times. Claude counted this from the saved votes and again from the run log, and both matched. No results changed, no project code changed, no AI runs, €0.
 - **What I checked:** (fill in)
 - **What I changed:** (fill in)
+
+## 2026-12-29 (poster redesign)
+
+- **What I asked:** Remake the poster so it is simple but catches the eye, has good infographics and blank space, is ready for A0, and includes my own opinions from the questions I answered.
+- **What Claude wrote:** A new A0 landscape poster in Canva and as a print PDF. The old poster was not changed. Claude chose the layout, drew the charts from my saved results, and wrote most of the short text. My typed answers were used for why I chose it, what I expected, what I would do next and who should care, with spelling and wording tidied. Claude also counted something new from my saved team votes, after the full run: the contrarian voted against both earlier teammates 1,944 times, and the portfolio manager went against it in 1,918 of those and sided with it in 26. No AI calls to the tested model, €0.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-12-29 (pitch practice game)
+
+- **What I asked:** Make an artifact that helps me learn the pitch in a fun way. I don't want to hide that I used AI.
+- **What Claude wrote:** A web page called "Pitch practice", outside this repo. It has one-minute question rounds, practice answers for judges (including questions about AI help), the pitch to read or listen to, and a trading game that uses my saved prices and results for 9 of the 108 windows. Claude reworded the pitch and practice answers from the pitch guide and my own typed answers. It offers starting points for 3 opinions, and I choose or rewrite them. Claude checked that the game's scoring gives the saved buy-and-hold scores for those 9 windows, and counted the contrarian's votes again (1,944 against both teammates; 1,918 overruled). No code, data or results in this repo were changed.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
