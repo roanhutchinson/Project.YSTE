@@ -538,3 +538,10 @@
 - **What Claude wrote:** Raised the 2024 spending cap in Src/run_full.py from €2.55 to €5.00. Ran the single agent and the team on the 6 windows in 2024 (SPY, QQQ, EFA, Jan-Jun and Jul-Dec), once, as PROTOCOL.md #3 says. 12 of 12 done, 0 failed, €3.07 (about $3.53). Output in Results/final_run_output.txt. Scored all 5 deciders on 2024 with `score_all.py --final` (Results/scores_2024.csv). No statistics tests: 6 windows are too few, and PROTOCOL.md doesn't plan any for 2024. Nothing was changed after seeing the results.
 - **What I checked:** (fill in)
 - **What I changed:** (fill in)
+
+## 2026-12-29 (poster redesign)
+
+- **What I asked:** Remake the poster so it is simple but catches the eye, has good infographics and blank space, is ready for A0, and includes my own opinions from the questions I answered.
+- **What Claude wrote:** A new A0 landscape poster in Canva and as a print PDF. The old poster was not changed. Claude chose the layout, drew the charts from my saved results, and wrote most of the short text. My typed answers were used for why I chose it, what I expected, what I would do next and who should care, with spelling and wording tidied. Claude also counted something new from my saved team votes, after the full run: the contrarian voted against both earlier teammates 1,944 times, and the portfolio manager went against it in 1,918 of those and sided with it in 26. No AI calls to the tested model, €0.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
