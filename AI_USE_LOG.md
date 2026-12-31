@@ -601,3 +601,10 @@
 - **What Claude wrote:** A web page called "Pitch practice", outside this repo. It has one-minute question rounds, practice answers for judges (including questions about AI help), the pitch to read or listen to, and a trading game that uses my saved prices and results for 9 of the 108 windows. Claude reworded the pitch and practice answers from the pitch guide and my own typed answers. It offers starting points for 3 opinions, and I choose or rewrite them. Claude checked that the game's scoring gives the saved buy-and-hold scores for those 9 windows, and counted the contrarian's votes again (1,944 against both teammates; 1,918 overruled). No code, data or results in this repo were changed.
 - **What I checked:** (fill in)
 - **What I changed:** (fill in)
+
+## 2026-12-31 (plain version of the booklet)
+
+- **What I asked:** A booklet that is as plain as possible with no decoration, so I can rewrite parts in my own words in Pages and print it on normal paper.
+- **What Claude wrote:** "Agents vs Analysts booklet (plain).docx" (49 pages, kept in the Claude project, not in this repo): the same text, tables and charts as version 2, without the colours and yellow boxes. The parts I still have to write are now notes in square brackets that start with YOUR TURN. It also gave me a short list of what to rewrite first. No results changed, no project code changed, no AI runs, €0.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
