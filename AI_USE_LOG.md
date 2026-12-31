@@ -608,3 +608,10 @@
 - **What Claude wrote:** "Agents vs Analysts booklet (plain).docx" (49 pages, kept in the Claude project, not in this repo): the same text, tables and charts as version 2, without the colours and yellow boxes. The parts I still have to write are now notes in square brackets that start with YOUR TURN. It also gave me a short list of what to rewrite first. No results changed, no project code changed, no AI runs, €0.
 - **What I checked:** (fill in)
 - **What I changed:** (fill in)
+
+## 2026-12-31 (my spoken answers for the Discussion)
+
+- **What I asked:** Put my spoken answers to three of the YOUR TURN questions into the plain booklet.
+- **What Claude wrote:** "Agents vs Analysts booklet (plain) v2.docx" (kept in the Claude project, not in this repo). My answers are in Sections 5.1 (did the team have less bias), 5.2 (the recency formula) and 5.3 (why the AIs kept switching), with the wording tidied. Claude checked that my instructions do tell the agents about the 0.1% fee, and added a line saying my explanation in 5.3 is an opinion that the experiment didn't test. No results changed, no project code changed, no AI runs, €0.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
