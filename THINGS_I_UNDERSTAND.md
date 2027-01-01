@@ -8,13 +8,13 @@ At the strat it imports things for finding files and doing tables adngraphs etc.
 ## baseline_agent.py
 Important. At the start it imports things (pandas etc.) for finding files and reading tables and graphs etc. Then it defines the variables these were predecided. def defines a function. the first one gets the average of the last days prices. in the return, we can see the formula for teh moving average. then on line 16 another function starts. this is here to give us our answer of hold or sell. then 26 is a test to make sure its onyl running when i tell it to. then it finds the data. 28 is the test dates. have some ones of the market crashes in 2008 and 2020 but them i out some of my own in as well, including birthdays. 32 gets the names for the columns in the output terminal. 34 prevnts it from seeing the future. then it wokrs out the averages, then finally the date. done
 
-
-
 ## backtest_engine.py
-
-Answer in 3-5 sentences: What does run_backtest() do, in one sentence? How often does it ask the decider (line 35)? Why does it earn the NEXT day's change (line 42)? When does it charge the fee (lines 39 and 46)?
+it replays the past day-by-day. 
+it asks every 5 days
+it uses the next day's price's change as you cannopt trade on a closing price you have already seen
+it charges a fee only on a switch day
+Lines 1–7: A comment saying what the file is for. It imports Path (for finding files) and pandas (for tables). It also brings in the look-ahead alarm from lookahead_alarm.py. Lines 9–11: The fixed settings. The fee is 0.1% each time it switches, it decides every 5 trading days (about once a week), and every window starts with $10,000. Lines 14–18: load_prices() finds the fund's CSV in Data, reads it and sorts it by date, oldest first. Line 21: run_backtest() starts. It takes the price table, a decider (like the baseline rule), and a start and end date. Lines 28–30: It makes a list of every closing price, then finds which rows fall inside the window. Lines 32–35: The starting state: it's in cash (position 0), nothing held before, and $10,000. Line 37: The loop goes through the window one day at a time.Line 38: It only asks the decider on every 5th day. % gives the remainder, so days 0, 5, 10 and so on. Line 39: It gives the decider every price up to and including today, never tomorrow's. This is why it passes all past prices, not just the window's. Line 40: The alarm checks that no future price got in. If one did, the run stops. Line 41: The decider answers 1 (own the fund) or 0 (cash). Line 43: If the answer is different from yesterday's, that's a switch. Lines 45–48: It works out the NEXT day's price change. You decide at today's close, so the first move you can gain from is tomorrow's. Using today's change would be cheating. On the very last day of the data there's no tomorrow, so the change is 0. Line 50: Today's return is the position times the change, minus the fee if it switched. If you hold cash, the change doesn't count (0 × change = 0). Line 51: The money grows or shrinks by that return. Lines 53–60: It saves a row for the day: the date, price, position, whether it switched, the return and the money. Line 61: It remembers today's position, so tomorrow can tell whether it switched.Line 63: It gives back all the rows as one table.Lines 66–76: This is a test that only runs when you run the file yourself. It runs the baseline rule on two SPY windows (early 2008 and late 2009) and prints the number of days, days in the fund, switches and the final money.
 
 
 ## simple_deciders.py
-
-Answer in 1-2 sentences: What do always_buy and always_hold_cash give back? Why are they useful (hint: control group)?
+they just choose to buy the fund at the start adn hold it. def is how they are defined. then underneath that the rules are there. 

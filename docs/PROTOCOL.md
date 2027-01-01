@@ -157,3 +157,4 @@ I chose claude-sonnet-5-5 Effort level: Medium (see #9).  If the call fails or t
 | 21/11/2026 | Added #17 AI settings: no back-up model, stop on errors, 4,000 tokens, effort chosen from a 2005 test | Needed before any AI is run. Fixed now, before seeing any AI results. |
 | 02/12/2026 | I filled in the effort level decision in #17 and the reason why I picked that. | It neede to be filled in after the test but before the real run. |
 | 20/12/2026 | I changed the test repeats to 1 | I dont have the budget to run evrything right now. I migth change it back on wednesday as thats when i get paid but i want to finish the project now. |
+| 1/1/2027 |Confirmed that the tests had been ran and that the final cost was €60.47 |Good for recording what happened.|
