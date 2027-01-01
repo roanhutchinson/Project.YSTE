@@ -546,3 +546,10 @@
 - **What Claude wrote:** It checked and mentioned republishing yahoo prices but its grandn
 - **What I checked:** (double-checked some docs )
 - **What I changed:** (commit and push and make it public)
+
+## 2027-01-01 (pitch and papers learning page)
+
+- **What I asked:** Make a page I can go over again and again to learn the pitch, with all the judge questions. Explain the papers in it, because I haven't read them, and help me read the full booklet.
+- **What Claude wrote:** A web page called "Learn the pitch", outside this repo. It has my pitch, 49 judge questions with answers to practise, plain-English versions of the papers in the booklet, and the booklet chapter by chapter (real pages 4 to 32, with a short version by Claude). The answers use my own opinions from the booklet where I gave them. Claude looked up each paper: for Brock (1992) and Sun (2026) it could only read the summary, and it couldn't open Sharpe (1966) or Wilcoxon (1945). The page says so beside each one. Later that day I said it was confusing, so Claude rebuilt it with one home page and 12 short steps. No code, data or results in this repo were changed.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
