@@ -638,3 +638,10 @@
 - **What Claude wrote:** "Agents vs Analysts booklet v4.docx" (kept in the Claude project, not in this repo). It corrected the coin flip sentence in 5.4, the €400 limit in 3.13 and the year for Xiao et al. It put Appendix A back to match PROTOCOL.md as it stood on 22 December, and put Claude Code back as the main author of three files in Appendix E. It made the two places about who helped me agree, said in Appendix F that the literature review was drafted from the papers' abstracts, moved my new diary line under 1 January 2027, and took out one unfinished diary note and a row for a day that hadn't happened yet. It also fixed typos, the table layout in Appendix D and the contents page. No results changed, no project code changed, no AI runs, €0.
 - **What I checked:** (fill in)
 - **What I changed:** (fill in)
+
+## 2027-01-01 (contents page and format check)
+
+- **What I asked:** Make the contents page editable, because it looked odd in Pages, and do one last format check.
+- **What Claude wrote:** "Agents vs Analysts booklet v5.docx" (kept in the Claude project, not in this repo). The contents page is now plain typed text. It took out extra blank lines around the tables and started a few sections on a new page. Apart from one page number in the contents, no words changed. No results changed, no project code changed, no AI runs, €0.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
