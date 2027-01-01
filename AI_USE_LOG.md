@@ -533,6 +533,41 @@
 - **What I checked:** (commit is on github)
 - **What I changed:** (nothing)
 
+## 2026-12-22 (judge pitch guide)
+
+- **What I asked:** A text-only PDF guide on the pitch I should give to the judges.
+- **What Claude wrote:** "Judge pitch guide.pdf" (20 pages, kept in the Claude project, not in this repo). It has a draft 30-second and 3-minute pitch, my results in tables, simple explanations of the statistics, 30 likely questions with draft answers, and a list of weak spots. It leaves gaps for my own reasons and conclusions. Claude checked the results against Results/ and also worked out some extra numbers from my saved files, marked with a dagger in the guide (for example, the analyst got 48 questions twice and changed its vote once). It found one AI reply that mentions a "2020-style crash" in a window that included the 2020 crash. No project code written, no AI runs, €0.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-12-22 (detailed poster in Canva)
+
+- **What I asked:** Make a whole new Canva file with a really good, detailed poster: more information, bigger text, no mistakes.
+- **What Claude wrote:** A new A0 landscape poster in Canva (1189 × 841 mm, kept in Canva, not in this repo): the layout, the wording, 5 charts and 1 table. The "Why I chose it" text is a light tidy-up of my video script, and the quote in the Conclusion is from my script. Claude left 6 yellow "ROAN TO WRITE" boxes for my own words: 4 in Analysis, my key finding, and the 2024 scores. It used no brand names or logos (handbook rule 3.7). It recalculated the scores from my saved daily files and the statistics from Results/scores.csv, and they matched. It found that the full run log has 13,868 AI calls, not 13,770 as written in the entry of 21 Dec, so the poster says 13,868. No project code written, no AI runs, €0.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-12-22 (first draft of the report book)
+
+- **What I asked:** Write up the whole project really well as a book of about 50 pages, following the handbook, with the diary inside it. Read over everything and make no mistakes.
+- **What Claude wrote:** A first draft of the report book (50 pages, Word and PDF, kept in the Claude project, not in this repo): abstract, introduction, literature review, method, results, discussion, conclusion, references and 7 appendices, with 14 charts and 29 tables. Claude wrote the draft text. It left 32 numbered yellow boxes for my own words (explanations, conclusion, diary, thanks) and copied my 2 diary entries word for word. It did not write a hypothesis, because none was written down before the run. It ran the baseline, coin flip, scores and statistics again on another computer and got the same results. It found the papers and drafted the literature review from their abstracts only; I have not read them yet. It also worked out some extra numbers that are not in PROTOCOL.md, marked "extra" in the report: scores without fees, results in rising and falling windows, and the main tests on 36 half-year averages (single vs baseline becomes borderline, p = 0.048). No project code changed, no AI runs, €0. The 2024 AI windows are still not run.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-12-22 (report book: bias question first)
+
+- **What I asked:** I chose "Do multi-agent AI systems reduce behavioural bias in automated investment decisions?" as the main question of the report. "Can AI trading agents beat simple rules?" is now the second question.
+- **What Claude wrote:** Reordered and reworded the report book draft (Word and PDF, kept in the Claude project, not in this repo): title page, abstract, introduction, literature review, results, discussion and conclusion now deal with bias first. It added one extra test that is not in PROTOCOL.md and was done after the results were known, marked "extra" in the report: team minus single agent on the recency score, over 108 windows (difference -0.002, 95% range -0.017 to +0.012, Wilcoxon p = 0.73). It also added a limitation: PROTOCOL.md set no test for the bias question. The 32 yellow boxes for my own words are still there. No project code changed, no AI runs, €0.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-12-22 (pitch guide leads with the bias question)
+
+- **What I asked:** Lead with the bias question. I chose this on a card asking for the report's main question, and Claude made the pitch guide match.
+- **What Claude wrote:** A second version of "Judge pitch guide.pdf" (21 pages). The bias question comes first and "Can AI trading agents beat simple rules?" comes second. Claude rewrote both draft pitches, reordered the numbers and judge questions, and added a question about why my 3 main tests use the Sharpe ratio and not bias. It worked out one extra comparison that is not in PROTOCOL.md: the team's recency score against the single agent's (higher in 25 windows, lower in 24, the same in 59, Wilcoxon p = 0.73). My own answer to the main question is still a gap for me to fill. No project code written, no AI runs, €0.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
 ## 2026-12-25 (2024 hold-out windows run)
 
 - **What I asked:** Run the 2024 tests (after I signed in again and topped up to $13.18).
@@ -540,9 +575,73 @@
 - **What I checked:** (check it has 6 windows for each decider)
 - **What I changed:** (confirmed final cost)
 
+## 2026-12-25 (2024 results added, and a guide for my own words)
+
+- **What I asked:** Put the new 2024 data into everything, ask me a few simpler questions for the opinion parts, and make a guide on how to write my personal parts in the report book and on the poster.
+- **What Claude wrote:** Updated the report book draft (Word and PDF, now 52 pages): Section 4.14 with its table, the 2024 rows in Appendix D, one point each in Sections 5.1, 5.3 and 5.6, the abstract, the conclusion, the costs and the diary facts. Changed the "Final exam: 2024" box on the Canva poster from a yellow box to the 5 average scores. Updated the pitch guide PDF (third version) with a 2024 answer and table. Wrote a guide on how to write my personal parts for the book and the poster, and asked me 6 questions. The opinions are still mine to write: 32 yellow boxes in the book and 5 on the poster. Claude scored 2024 again from my saved daily files and got the same numbers as Results/scores_2024.csv. It worked out some extra facts from the saved files, such as the team and the single agent making the same decision 151 times out of 153. None of this is in the repo except this log. No project code changed, no AI runs, €0.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-12-29 (my answers put into the report booklet)
+
+- **What I asked:** Remake the booklet with my opinions in it, credit the AI help, and make it a document I can edit in Pages on my Mac.
+- **What Claude wrote:** A new Word file, "Agents vs Analysts report booklet.docx" (51 pages, kept in the Claude project, not in this repo). It put in the answers I typed on 27 December and dictated on 29 December and tidied the spelling and wording; the opinions are mine. I told Claude to make up the "one sentence to remember", so Claude wrote it from my results. Claude also wrote the first sentence of "What it means" in the abstract, how my project differs from the Apex Quant paper that gave me the idea (it read the paper's summary page, not the full paper), and a limitation saying the AI's reasons may not be what really caused its decisions. I didn't remember a time the AI helper was wrong, so it used the effort setting mistake from this log (11 December). 32 yellow boxes became 17, plus one on the title page. The formulas became pictures so that they show in Pages. A second version (v2) adds an extra count, made after the run and not in PROTOCOL.md: the contrarian voted against both earlier teammates 1,944 times, and the portfolio manager went against it 1,918 times and sided with it 26 times. Claude counted this from the saved votes and again from the run log, and both matched. No results changed, no project code changed, no AI runs, €0.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-12-29 (poster redesign)
+
+- **What I asked:** Remake the poster so it is simple but catches the eye, has good infographics and blank space, is ready for A0, and includes my own opinions from the questions I answered.
+- **What Claude wrote:** A new A0 landscape poster in Canva and as a print PDF. The old poster was not changed. Claude chose the layout, drew the charts from my saved results, and wrote most of the short text. My typed answers were used for why I chose it, what I expected, what I would do next and who should care, with spelling and wording tidied. Claude also counted something new from my saved team votes, after the full run: the contrarian voted against both earlier teammates 1,944 times, and the portfolio manager went against it in 1,918 of those and sided with it in 26. No AI calls to the tested model, €0.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-12-29 (pitch practice game)
+
+- **What I asked:** Make an artifact that helps me learn the pitch in a fun way. I don't want to hide that I used AI.
+- **What Claude wrote:** A web page called "Pitch practice", outside this repo. It has one-minute question rounds, practice answers for judges (including questions about AI help), the pitch to read or listen to, and a trading game that uses my saved prices and results for 9 of the 108 windows. Claude reworded the pitch and practice answers from the pitch guide and my own typed answers. It offers starting points for 3 opinions, and I choose or rewrite them. Claude checked that the game's scoring gives the saved buy-and-hold scores for those 9 windows, and counted the contrarian's votes again (1,944 against both teammates; 1,918 overruled). No code, data or results in this repo were changed.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-12-31 (plain version of the booklet)
+
+- **What I asked:** A booklet that is as plain as possible with no decoration, so I can rewrite parts in my own words in Pages and print it on normal paper.
+- **What Claude wrote:** "Agents vs Analysts booklet (plain).docx" (49 pages, kept in the Claude project, not in this repo): the same text, tables and charts as version 2, without the colours and yellow boxes. The parts I still have to write are now notes in square brackets that start with YOUR TURN. It also gave me a short list of what to rewrite first. No results changed, no project code changed, no AI runs, €0.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2026-12-31 (my spoken answers for the Discussion)
+
+- **What I asked:** Put my spoken answers to three of the YOUR TURN questions into the plain booklet.
+- **What Claude wrote:** "Agents vs Analysts booklet (plain) v2.docx" (kept in the Claude project, not in this repo). My answers are in Sections 5.1 (did the team have less bias), 5.2 (the recency formula) and 5.3 (why the AIs kept switching), with the wording tidied. Claude checked that my instructions do tell the agents about the 0.1% fee, and added a line saying my explanation in 5.3 is an opinion that the experiment didn't test. No results changed, no project code changed, no AI runs, €0.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
 ## 2027-01-01 (public repository check)
 
 - **What I asked:** Make sure there is nothing confidential in the files before i make the project public
 - **What Claude wrote:** It checked and mentioned republishing yahoo prices but its grandn
 - **What I checked:** (double-checked some docs )
 - **What I changed:** (commit and push and make it public)
+
+## 2027-01-01 (final check of the booklet)
+
+- **What I asked:** Check if everything is good in my final booklet PDF.
+- **What Claude wrote:** A list of things to fix, in the chat. It compared the PDF with the last version, the saved results, this log and PROTOCOL.md. It did not change the booklet. No project code changed, no AI runs, €0.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+
+## 2027-01-01 (fixes to the final booklet)
+
+- **What I asked:** Go ahead and make the fixes from the final check in my Word export of the booklet.
+- **What Claude wrote:** "Agents vs Analysts booklet v4.docx" (kept in the Claude project, not in this repo). It corrected the coin flip sentence in 5.4, the €400 limit in 3.13 and the year for Xiao et al. It put Appendix A back to match PROTOCOL.md as it stood on 22 December, and put Claude Code back as the main author of three files in Appendix E. It made the two places about who helped me agree, said in Appendix F that the literature review was drafted from the papers' abstracts, moved my new diary line under 1 January 2027, and took out one unfinished diary note and a row for a day that hadn't happened yet. It also fixed typos, the table layout in Appendix D and the contents page. No results changed, no project code changed, no AI runs, €0.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
+
+## 2027-01-01 (contents page and format check)
+
+- **What I asked:** Make the contents page editable, because it looked odd in Pages, and do one last format check.
+- **What Claude wrote:** "Agents vs Analysts booklet v5.docx" (kept in the Claude project, not in this repo). The contents page is now plain typed text. It took out extra blank lines around the tables and started a few sections on a new page. Apart from one page number in the contents, no words changed. No results changed, no project code changed, no AI runs, €0.
+- **What I checked:** (fill in)
+- **What I changed:** (fill in)
